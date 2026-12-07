@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía 01 · Las Ciencias Sociales y sus disciplinas · Ciencias Sociales y Formación Ciudadana · Cuarto Bachillerato</title>
+<style>
+:root{
+  --egv-navy:#1B2A4A;
+  --egv-blue:#2563EB;
+  --egv-orange:#F57C00;
+  --egv-white:#FFFFFF;
+  --egv-gray:#F3F4F6;
+  --egv-red:#DC2626;
+  --egv-line:#D7DCE5;
+  --egv-soft-blue:#E8EFFD;
+  --egv-soft-orange:#FFF1E0;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--egv-gray);color:var(--egv-navy);
+  font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%;
+}
+img,svg{max-width:100%}
+a{color:var(--egv-blue)}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+p{margin:0 0 .9em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.solo-print{display:none}
+
+/* ---------- Cintillo y barra superior ---------- */
+.cintillo{background:var(--egv-navy);color:var(--egv-white);font-size:.72rem;letter-spacing:.12em;text-align:center;padding:6px 10px;font-weight:700}
+.cintillo span{color:var(--egv-orange)}
+.toolbar{position:sticky;top:0;z-index:50;background:var(--egv-white);border-bottom:1px solid var(--egv-line);box-shadow:0 2px 10px rgba(27,42,74,.08)}
+.toolbar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.marca svg{width:44px;height:44px;flex:0 0 44px}
+.marca-txt{font-weight:800;font-size:.78rem;letter-spacing:.06em;line-height:1.2}
+.marca-txt small{display:block;font-weight:600;color:var(--egv-blue);letter-spacing:.02em;font-size:.72rem}
+.tb-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{appearance:none;border:2px solid transparent;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;line-height:1.2;text-decoration:none;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:focus-visible{outline:3px solid var(--egv-orange);outline-offset:2px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(27,42,74,.15)}
+.btn svg{width:18px;height:18px;flex:0 0 18px}
+.btn-navy{background:var(--egv-navy);color:var(--egv-white)}
+.btn-blue{background:var(--egv-blue);color:var(--egv-white)}
+.btn-orange{background:var(--egv-orange);color:var(--egv-navy)}
+.btn-ghost{background:var(--egv-white);color:var(--egv-navy);border-color:var(--egv-line)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;pointer-events:none}
+.progreso{height:8px;background:#E5E7EB}
+.progreso-barra{height:100%;width:0;background:var(--egv-orange);transition:width .4s}
+.progreso-txt{font-size:.75rem;font-weight:700;padding:3px 16px;text-align:right;color:var(--egv-navy);background:var(--egv-white)}
+
+/* ---------- Bloques ---------- */
+main{padding:20px 0 10px}
+.card{background:var(--egv-white);border-radius:var(--radius);box-shadow:0 1px 3px rgba(27,42,74,.08);padding:22px;margin-bottom:20px;border:1px solid var(--egv-line)}
+.sec-titulo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sec-num{flex:0 0 auto;background:var(--egv-navy);color:var(--egv-white);border-radius:10px;padding:4px 10px;font-weight:800;font-size:.8rem;letter-spacing:.05em}
+.sec-titulo h2{margin:0;font-size:1.35rem}
+.etiqueta{display:inline-block;background:var(--egv-soft-orange);color:var(--egv-navy);border:1px solid var(--egv-orange);border-radius:999px;font-size:.75rem;font-weight:700;padding:2px 10px;margin-bottom:8px}
+.nota{background:var(--egv-soft-blue);border-left:5px solid var(--egv-blue);border-radius:10px;padding:12px 14px;margin:12px 0}
+.nota-naranja{background:var(--egv-soft-orange);border-left-color:var(--egv-orange)}
+.teoria{-webkit-user-select:none;-moz-user-select:none;user-select:none}
+
+/* Encabezado */
+.hero{background:var(--egv-navy);color:var(--egv-white);border-radius:var(--radius);padding:24px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:26px solid var(--egv-orange);opacity:.35}
+.hero h1{font-size:1.7rem;margin:6px 0 10px;position:relative;z-index:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600}
+.chip-o{background:var(--egv-orange);color:var(--egv-navy);border-color:var(--egv-orange)}
+.cnb{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;position:relative;z-index:1}
+.cnb div{background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;font-size:.9rem}
+.cnb b{display:block;color:var(--egv-orange);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+
+/* Ficha */
+.ficha{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px}
+.campo label{display:block;font-weight:700;font-size:.82rem;margin-bottom:4px}
+.campo input,.campo select{width:100%;padding:10px 12px;border:2px solid var(--egv-line);border-radius:10px;font:inherit;color:var(--egv-navy);background:var(--egv-white)}
+.campo input:focus,.campo select:focus,textarea:focus{outline:none;border-color:var(--egv-blue);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+
+/* Errores de validación */
+.egv-err{border-color:var(--egv-red)!important;box-shadow:0 0 0 3px rgba(220,38,38,.18)!important}
+.item.egv-err,.campo.egv-err,.bloque-val.egv-err{border:2px solid var(--egv-red)!important;border-radius:12px;background:#FEF2F2}
+.campo.egv-err input,.campo.egv-err select{border-color:var(--egv-red)}
+
+/* Pestañas */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--egv-line);margin-bottom:14px}
+.tab{appearance:none;background:none;border:none;border-bottom:4px solid transparent;padding:10px 14px;font:inherit;font-weight:700;color:var(--egv-navy);cursor:pointer;margin-bottom:-2px;border-radius:8px 8px 0 0}
+.tab[aria-selected="true"]{border-bottom-color:var(--egv-orange);background:var(--egv-soft-orange)}
+.tab:focus-visible{outline:3px solid var(--egv-blue)}
+.tab-panel{display:none}
+.tab-panel.activo{display:block}
+.print-sub{display:none}
+.lista-car{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none;margin:0}
+.lista-car li{background:var(--egv-gray);border-radius:10px;padding:10px 12px}
+.lista-car b{color:var(--egv-blue)}
+
+/* Flashcards 3D */
+.fc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fc{perspective:1000px;height:265px;cursor:pointer;border:none;background:none;padding:0;font:inherit;color:inherit;text-align:left}
+.fc:focus-visible{outline:3px solid var(--egv-orange);outline-offset:3px;border-radius:var(--radius)}
+.fc-inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.fc.girada .fc-inner{transform:rotateY(180deg)}
+.fc-cara{position:absolute;inset:0;border-radius:var(--radius);padding:16px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;overflow:auto}
+.fc-frente{background:var(--egv-navy);color:var(--egv-white);align-items:center;justify-content:center;text-align:center;border-bottom:6px solid var(--egv-orange)}
+.fc-frente .ico{font-size:2.6rem;line-height:1}
+.fc-frente h3{margin:10px 0 4px;font-size:1.25rem}
+.fc-frente small{opacity:.8}
+.fc-dorso{background:var(--egv-white);border:2px solid var(--egv-blue);transform:rotateY(180deg);font-size:.86rem;line-height:1.45}
+.fc-dorso h4{color:var(--egv-blue);margin-bottom:6px}
+.fc-dorso p{margin:0 0 6px}
+
+/* Mapa conceptual */
+.mapa-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+.mapa svg{width:100%;height:auto;display:block}
+.nodo{cursor:pointer}
+.nodo rect{fill:var(--egv-white);stroke:var(--egv-blue);stroke-width:2.5;transition:fill .2s}
+.nodo text{fill:var(--egv-navy);font-weight:800;font-size:22px;font-family:inherit}
+.nodo.visto rect{fill:var(--egv-soft-blue)}
+.nodo.activo rect{fill:var(--egv-orange);stroke:var(--egv-navy)}
+.nodo:focus{outline:none}
+.nodo:focus-visible rect{stroke:var(--egv-orange);stroke-width:5}
+.mapa-panel{background:var(--egv-gray);border-radius:var(--radius);padding:16px;min-height:220px;border:2px dashed var(--egv-line)}
+.mapa-panel h4{color:var(--egv-blue)}
+.contador{font-size:.82rem;font-weight:700;color:var(--egv-blue)}
+
+/* Lectura crítica */
+.lectura{background:#FBFCFE;border:1px solid var(--egv-line);border-radius:var(--radius);padding:18px 20px;font-size:1.02rem}
+.glosa{border-bottom:2px dotted var(--egv-orange);font-weight:600;cursor:help;position:relative;outline:none}
+.glosa .tip{position:absolute;left:0;bottom:calc(100% + 8px);width:min(270px,78vw);background:var(--egv-navy);color:var(--egv-white);font-weight:400;font-size:.82rem;line-height:1.4;padding:10px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;z-index:20;pointer-events:none}
+.glosa:hover .tip,.glosa:focus .tip{opacity:1;visibility:visible;transform:none}
+.glosa:focus-visible{background:var(--egv-soft-orange)}
+
+/* Actividades */
+.item{border:1px solid var(--egv-line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--egv-white)}
+.item-q{font-weight:700;margin-bottom:8px}
+.opciones{display:flex;flex-direction:column;gap:6px}
+.opciones.fila{flex-direction:row;flex-wrap:wrap}
+.op{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:2px solid var(--egv-line);border-radius:10px;cursor:pointer;background:var(--egv-white)}
+.op:hover{border-color:var(--egv-blue)}
+.op input{margin-top:4px;accent-color:var(--egv-blue)}
+.op.sel{border-color:var(--egv-blue);background:var(--egv-soft-blue)}
+.item select{padding:9px 10px;border:2px solid var(--egv-line);border-radius:10px;font:inherit;color:var(--egv-navy);background:var(--egv-white);max-width:100%}
+.fb{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.92rem}
+.fb.ok{display:block;background:var(--egv-soft-blue);border-left:5px solid var(--egv-blue)}
+.fb.mal{display:block;background:#FEF2F2;border-left:5px solid var(--egv-red)}
+.item.correcto{border-color:var(--egv-blue)}
+.item.incorrecto{border-color:var(--egv-red)}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.puntaje{font-weight:800;background:var(--egv-soft-orange);border:2px solid var(--egv-orange);border-radius:10px;padding:8px 14px}
+.clasif{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+
+/* Respuestas abiertas */
+.abierta{margin-bottom:18px}
+textarea{width:100%;min-height:120px;resize:none;overflow:hidden;padding:12px 14px;border:2px solid var(--egv-line);border-radius:12px;font:inherit;color:var(--egv-navy);background:var(--egv-white);line-height:1.55}
+.contador-p{font-size:.8rem;font-weight:700;margin-top:4px;color:#6B7280}
+.contador-p.cumple{color:var(--egv-blue)}
+.meta-tabla{width:100%;border-collapse:collapse;font-size:.92rem}
+.meta-tabla th,.meta-tabla td{border-bottom:1px solid var(--egv-line);padding:10px 8px;text-align:left;vertical-align:middle}
+.meta-tabla th{background:var(--egv-navy);color:var(--egv-white);font-size:.8rem}
+.meta-tabla td.c{text-align:center;white-space:nowrap}
+.meta-tabla tr.egv-err td{background:#FEF2F2}
+.meta-tabla input{accent-color:var(--egv-orange);width:18px;height:18px}
+
+/* Pie */
+.pie-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+footer{background:var(--egv-navy);color:var(--egv-white);padding:18px 0;font-size:.82rem;margin-top:10px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* Toast y modal */
+.toast-zona{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(560px,calc(100% - 24px));pointer-events:none}
+.toast{background:var(--egv-navy);color:var(--egv-white);border-left:6px solid var(--egv-orange);border-radius:12px;padding:12px 16px;box-shadow:0 10px 26px rgba(0,0,0,.25);font-size:.92rem;pointer-events:auto;animation:entra .25s ease-out}
+.toast.error{border-left-color:var(--egv-red)}
+.toast ul{margin:6px 0 0;padding-left:18px}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.modal-fondo{position:fixed;inset:0;background:rgba(27,42,74,.55);z-index:300;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-fondo.abierto{display:flex}
+.modal{background:var(--egv-white);border-radius:var(--radius);padding:22px;max-width:440px;width:100%;border-top:6px solid var(--egv-orange)}
+
+/* Modo pantalla completa alternativo */
+body.pseudo-fs .toolbar{position:fixed;left:0;right:0}
+body.pseudo-fs main{padding-top:110px}
+body.pseudo-fs .wrap{max-width:1280px}
+body.pseudo-fs{font-size:17px}
+
+@media (max-width:820px){
+  .ficha{grid-template-columns:1fr 1fr}
+  .ficha .campo:first-child{grid-column:1/-1}
+  .cnb,.lista-car,.mapa-wrap{grid-template-columns:1fr}
+  .fc-grid{grid-template-columns:1fr 1fr}
+  .clasif{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .fc-grid{grid-template-columns:1fr}
+  .hero h1{font-size:1.35rem}
+  .card{padding:16px}
+  .marca-txt small{display:none}
+  .btn{padding:8px 10px;font-size:.82rem}
+}
+
+/* ---------- Impresión / evidencia PDF ---------- */
+@media print{
+  @page{size:letter;margin:14mm}
+  html,body{background:#fff!important;font-size:11pt}
+  .no-print,.toolbar,.progreso,.progreso-txt,.toast-zona,.modal-fondo,.pie-nav,.acciones .btn,.tabs,.solo-pantalla{display:none!important}
+  .solo-print{display:block!important}
+  .card{box-shadow:none;border:1px solid #bbb;break-inside:auto;page-break-inside:auto}
+  .hero{background:#fff!important;color:var(--egv-navy)!important;border:2px solid var(--egv-navy)}
+  .hero::after{display:none}
+  .chip{border-color:var(--egv-navy);color:var(--egv-navy)}
+  .cnb div{background:#f6f7f9}
+  .tab-panel{display:block!important;margin-bottom:10px}
+  .print-sub{display:block;color:var(--egv-blue);border-bottom:1px solid #ccc;margin-top:8px}
+  .fc-grid{grid-template-columns:1fr 1fr}
+  .fc{height:auto;break-inside:avoid}
+  .fc-inner{transform:none!important;height:auto}
+  .fc-cara{position:static;transform:none!important;-webkit-backface-visibility:visible;backface-visibility:visible;border-radius:8px}
+  .fc-frente{padding:6px;border-bottom:3px solid var(--egv-orange);background:#fff!important;color:var(--egv-navy)!important;border:1px solid var(--egv-navy)}
+  .fc-frente .ico,.fc-frente small{display:none}
+  .mapa-wrap{grid-template-columns:1fr}
+  .mapa-panel{display:none}
+  .glosa .tip{display:none}
+  .teoria{-webkit-user-select:text;user-select:text}
+  a{color:var(--egv-navy);text-decoration:none}
+  footer{background:#fff;color:var(--egv-navy);border-top:2px solid var(--egv-navy)}
+  .evid{border:3px solid var(--egv-navy);border-radius:10px;padding:14px;margin-bottom:14px}
+  .evid-cab{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--egv-orange);padding-bottom:8px;margin-bottom:10px}
+  .evid-cab svg{width:52px;height:52px}
+  .evid h2{font-size:14pt;margin:0}
+  .evid table{width:100%;border-collapse:collapse;font-size:10pt}
+  .evid td,.evid th{border:1px solid #999;padding:4px 6px;vertical-align:top;text-align:left}
+  .evid th{background:#eef1f6;width:30%}
+  .reg h3{font-size:12pt;color:var(--egv-blue);margin:12px 0 4px;border-bottom:1px solid #ccc}
+  .reg .resp{white-space:pre-wrap;border:1px solid #ccc;border-radius:6px;padding:6px 8px;margin:2px 0 8px;font-size:10pt}
+  .reg ol{margin:0;padding-left:20px;font-size:10pt}
+  .sello{display:inline-block;border:2px solid var(--egv-navy);border-radius:6px;padding:2px 8px;font-weight:800}
+  .sello.pend{border-color:var(--egv-red);color:var(--egv-red)}
+  .salto{break-before:page;page-break-before:always}
+}
+</style>
+</head>
+<body>
+
+<!-- Isotipo reutilizable -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="egv-iso" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="#1B2A4A"/>
+      <circle cx="32" cy="32" r="25" fill="none" stroke="#2563EB" stroke-width="3.5"/>
+      <path d="M32 9 A23 23 0 0 1 55 32" fill="none" stroke="#F57C00" stroke-width="4" stroke-linecap="round"/>
+      <text x="32" y="38.5" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-weight="800" font-size="17" fill="#FFFFFF" letter-spacing=".5">EGV</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="cintillo no-print">COLEGIO EDUCA GUATE VIRTUAL <span>•</span> NIVEL DIVERSIFICADO (BACHILLERATO)</div>
+
+<header class="toolbar" id="toolbar">
+  <div class="wrap">
+    <div class="marca">
+      <svg role="img" aria-label="Isotipo EGV"><use href="#egv-iso"/></svg>
+      <div class="marca-txt">COLEGIO EDUCA GUATE VIRTUAL<small>① Guía Interactiva · S01 · Ciencias Sociales y Formación Ciudadana</small></div>
+    </div>
+    <div class="tb-btns">
+      <button class="btn btn-ghost" id="btnFS" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <span id="btnFSTxt">Modo Pantalla Completa</span>
+      </button>
+      <button class="btn btn-orange" id="btnPDF" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        Validar y Descargar Evidencia PDF
+      </button>
+    </div>
+  </div>
+  <div class="progreso" role="progressbar" aria-label="Progreso de la guía" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progreso"><div class="progreso-barra" id="progresoBarra"></div></div>
+  <div class="progreso-txt" id="progresoTxt">Progreso: 0 %</div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== Evidencia: solo impresión ===== -->
+  <section class="solo-print evid" id="evidencia" aria-hidden="true">
+    <div class="evid-cab">
+      <svg><use href="#egv-iso"/></svg>
+      <div>
+        <div style="font-weight:800;letter-spacing:.06em">COLEGIO EDUCA GUATE VIRTUAL</div>
+        <div style="font-size:9pt">COLEGIO EDUCA GUATE VIRTUAL • NIVEL DIVERSIFICADO (BACHILLERATO)</div>
+        <h2>Evidencia de aprendizaje · Guía 01 · Las Ciencias Sociales y sus disciplinas</h2>
+      </div>
+    </div>
+    <table>
+      <tr><th>Estudiante</th><td id="ev-nombre"></td></tr>
+      <tr><th>Carné</th><td id="ev-carne"></td></tr>
+      <tr><th>Grado y sección</th><td id="ev-grado"></td></tr>
+      <tr><th>Fecha de trabajo</th><td id="ev-fecha"></td></tr>
+      <tr><th>Evidencia generada</th><td id="ev-generada"></td></tr>
+      <tr><th>Asignatura</th><td>Ciencias Sociales y Formación Ciudadana · Unidad I · Semana 1</td></tr>
+      <tr><th>Puntaje de práctica</th><td id="ev-puntaje"></td></tr>
+      <tr><th>Estado</th><td id="ev-estado"></td></tr>
+    </table>
+    <div class="reg" id="ev-registro"></div>
+  </section>
+
+  <!-- ===== 1. Encabezado ===== -->
+  <section class="hero teoria" aria-labelledby="titulo">
+    <span class="chip chip-o">Guía 01</span>
+    <h1 id="titulo">Las Ciencias Sociales y sus disciplinas: un problema, muchas miradas</h1>
+    <div class="meta">
+      <span class="chip">Unidad I · Fundamentos de las Ciencias Sociales, Metodología de Investigación y Geografía Humana</span>
+      <span class="chip">Semana 1</span>
+      <span class="chip">Ciencias Sociales y Formación Ciudadana</span>
+      <span class="chip">Cuarto Bachillerato</span>
+    </div>
+    <div class="cnb">
+      <div><b>Competencia 1 · CNB</b>Investigación Social y Pensamiento Crítico: aplica métodos, técnicas e instrumentos de investigación social y documental en entornos físicos y digitales para interpretar fenómenos históricos, culturales, económicos y políticos de Guatemala y el mundo.</div>
+      <div><b>Indicador de logro 1.1</b>Diferencia el objeto de estudio y los aportes de las distintas disciplinas de las Ciencias Sociales: historia, sociología, antropología, economía, ciencia política y geografía.</div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="ficha-t">
+    <div class="sec-titulo"><span class="sec-num">FICHA</span><h2 id="ficha-t">Datos del estudiante</h2></div>
+    <div class="ficha">
+      <div class="campo" id="c-nombre"><label for="f-nombre">Nombre completo</label><input id="f-nombre" type="text" autocomplete="name" data-est="nombre" placeholder="Nombres y apellidos"></div>
+      <div class="campo" id="c-carne"><label for="f-carne">Carné</label><input id="f-carne" type="text" data-est="carne" placeholder="Ej.: 2027-0000"></div>
+      <div class="campo" id="c-grado"><label for="f-grado">Grado</label><input id="f-grado" type="text" data-est="grado" value="Cuarto Bachillerato"></div>
+      <div class="campo" id="c-seccion"><label for="f-seccion">Sección</label>
+        <select id="f-seccion" data-est="seccion"><option value="">Elige…</option><option>A</option><option>B</option><option>C</option><option>Única</option></select></div>
+      <div class="campo" id="c-fecha"><label for="f-fecha">Fecha</label><input id="f-fecha" type="date" data-est="fecha"></div>
+    </div>
+    <p style="margin:12px 0 0;font-size:.85rem">Tus datos y respuestas se guardan automáticamente en este navegador. Al terminar, usa <b>Validar y Descargar Evidencia PDF</b> y sube el archivo a Moodle.</p>
+  </section>
+
+  <!-- ===== 2. Activación ===== -->
+  <section class="card" aria-labelledby="act-t">
+    <div class="sec-titulo"><span class="sec-num">01</span><h2 id="act-t">Activación: el país de las remesas</h2></div>
+    <div class="teoria">
+      <span class="etiqueta">Caso real · Guatemala</span>
+      <p>Cada mes, miles de hogares guatemaltecos reciben dinero enviado por familiares que trabajan en Estados Unidos. Según el <b>Banco de Guatemala</b>, en 2023 ingresaron al país alrededor de <b>19,800 millones de dólares</b> en remesas familiares, una cifra récord que equivale aproximadamente a una quinta parte del Producto Interno Bruto. Detrás de ese número hay jóvenes que migran, familias que se reorganizan, comunidades del occidente del país donde se levantan casas de varios niveles con diseños «del norte» y municipios cuya economía depende de ese ingreso.</p>
+      <p>Ahora piensa: ¿quién explica mejor este fenómeno? ¿La economista que mide el efecto de las remesas en el consumo? ¿El sociólogo que estudia cómo cambia la familia cuando el padre o la hermana mayor migra? ¿La antropóloga que observa una fiesta patronal financiada desde Los Ángeles? ¿El politólogo que analiza las leyes migratorias? <b>Todos aportan una parte de la explicación.</b> Esa es la lógica de las Ciencias Sociales.</p>
+      <div class="nota" style="font-size:.85rem">Fuente del dato: Banco de Guatemala, estadísticas de ingreso de divisas por remesas familiares, año 2023.</div>
+    </div>
+    <h3 style="margin-top:18px">Actividad diagnóstica: ¿qué sabes ya?</h3>
+    <p>Indica si cada afirmación es verdadera o falsa. Recibirás una explicación inmediata; esta parte no tiene punteo, pero debes responderla toda.</p>
+    <div class="solo-pantalla"><div id="diag"></div>
+    <div class="abierta">
+      <label for="t-diag" class="item-q" style="display:block">Antes de estudiar: describe un problema social que observes en tu comunidad y explica por qué crees que ocurre.</label>
+      <textarea id="t-diag" data-resp="diag_texto" data-min="35" placeholder="Escribe con tus propias palabras…"></textarea>
+      <div class="contador-p" data-contador="t-diag"></div>
+    </div></div>
+  </section>
+
+  <!-- ===== 3. Desarrollo ===== -->
+  <section class="card" aria-labelledby="des-t">
+    <div class="sec-titulo"><span class="sec-num">02</span><h2 id="des-t">Desarrollo</h2></div>
+
+    <!-- Módulo 1: Pestañas -->
+    <h3>Módulo 1 · ¿Qué son las Ciencias Sociales?</h3>
+    <div class="tabs" role="tablist" aria-label="Fundamentos de las Ciencias Sociales">
+      <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Objeto de estudio</button>
+      <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Características</button>
+      <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Campo de acción</button>
+      <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">Orígenes</button>
+    </div>
+    <div class="teoria">
+      <div class="tab-panel activo" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+        <h4 class="print-sub">Objeto de estudio</h4>
+        <p>Las <b>Ciencias Sociales</b> son el conjunto de disciplinas que estudian a los seres humanos <b>en sociedad</b>: cómo se organizan, cómo producen y reparten la riqueza, cómo ejercen el poder, cómo crean cultura, cómo ocupan el territorio y cómo cambian a lo largo del tiempo.</p>
+        <p>Su objeto de estudio no es el individuo aislado, sino las <b>relaciones sociales</b> y los <b>hechos sociales</b>: una elección, una migración, una protesta, un mercado, una tradición o una ley. A diferencia de las ciencias naturales, quien investiga forma parte de la sociedad que estudia, y las personas investigadas dan significado a sus propias acciones. Por eso el científico social no solo describe <i>qué</i> ocurre, sino que intenta <b>comprender por qué</b> las personas actúan como actúan.</p>
+        <div class="nota nota-naranja"><b>Idea clave:</b> el mismo hecho social puede estudiarse desde varias disciplinas. Cada una aporta una pregunta distinta y, juntas, ofrecen una explicación más completa.</div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+        <h4 class="print-sub">Características</h4>
+        <ul class="lista-car">
+          <li><b>Historicidad.</b> Los hechos sociales ocurren en un tiempo y lugar concretos; no se repiten de forma idéntica.</li>
+          <li><b>Complejidad y multicausalidad.</b> Un fenómeno social casi nunca tiene una sola causa.</li>
+          <li><b>Sujeto implicado.</b> Quien investiga pertenece a una sociedad y debe reconocer sus propios supuestos para no sesgar el análisis.</li>
+          <li><b>Explicaciones probabilísticas.</b> Identifican tendencias y factores, no leyes exactas como las de la física.</li>
+          <li><b>Rigor metodológico.</b> Usan métodos verificables: fuentes, datos, entrevistas, encuestas y análisis documental.</li>
+          <li><b>Interdisciplinariedad y ética.</b> Dialogan entre sí y deben respetar la dignidad y privacidad de las personas estudiadas.</li>
+        </ul>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
+        <h4 class="print-sub">Campo de acción</h4>
+        <p>En Guatemala, el trabajo de las Ciencias Sociales está presente en instituciones que toman decisiones todos los días:</p>
+        <ul>
+          <li><b>Instituto Nacional de Estadística, INE:</b> censos de población y encuestas de condiciones de vida que permiten medir pobreza, empleo y educación.</li>
+          <li><b>Banco de Guatemala:</b> estadísticas económicas como inflación, exportaciones y remesas.</li>
+          <li><b>SEGEPLAN:</b> planificación del desarrollo y ordenamiento territorial.</li>
+          <li><b>Tribunal Supremo Electoral y Procurador de los Derechos Humanos:</b> análisis de la participación ciudadana y de la situación de los derechos.</li>
+          <li><b>Archivo General de Centro América y hemerotecas:</b> conservación de fuentes para la investigación histórica.</li>
+          <li><b>Municipalidades, organizaciones sociales, universidades y organismos internacionales</b> como el PNUD, que publica los informes de desarrollo humano.</li>
+        </ul>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4">
+        <h4 class="print-sub">Orígenes</h4>
+        <ul>
+          <li><b>Antigüedad:</b> el griego Heródoto, considerado «padre de la historia», investigó las causas de las guerras médicas preguntando a testigos y viajeros.</li>
+          <li><b>Siglo XIV:</b> el pensador norteafricano Ibn Jaldún escribió la <i>Muqaddimah</i>, donde analizó cómo surgen y decaen las sociedades; se le considera precursor de la sociología.</li>
+          <li><b>1776:</b> Adam Smith publicó <i>La riqueza de las naciones</i>, obra fundacional de la economía moderna.</li>
+          <li><b>Siglo XIX:</b> Auguste Comte acuñó el término «sociología» en la década de 1830; Émile Durkheim publicó <i>Las reglas del método sociológico</i> en 1895 y Max Weber propuso una sociología que busca comprender el sentido de la acción social.</li>
+          <li><b>Siglo XX:</b> la antropología consolidó el trabajo de campo y la observación participante, y las disciplinas sociales se institucionalizaron en universidades de todo el mundo.</li>
+          <li><b>Guatemala:</b> el historiador Severo Martínez Peláez publicó en 1970 <i>La patria del criollo</i>, un ensayo clásico de interpretación de la sociedad colonial guatemalteca.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Módulo 2: Flashcards -->
+    <h3 style="margin-top:24px">Módulo 2 · Seis disciplinas en tarjetas</h3>
+    <p class="solo-pantalla">Toca o presiona Enter sobre cada tarjeta para girarla y descubrir su objeto de estudio, su pregunta clave y un ejemplo guatemalteco.</p>
+    <div class="fc-grid teoria" id="flashcards"></div>
+
+    <!-- Módulo 3: Mapa conceptual -->
+    <h3 style="margin-top:26px">Módulo 3 · Mapa conceptual: la migración vista por seis disciplinas</h3>
+    <p class="solo-pantalla">Haz clic en cada nodo para ver qué pregunta haría cada disciplina sobre la migración y qué fuentes usaría. <span class="contador" id="mapaCont">Nodos explorados: 0 de 6</span></p>
+    <div class="mapa-wrap teoria">
+      <div class="mapa" id="mapa"></div>
+      <div class="mapa-panel" id="mapaPanel" aria-live="polite">
+        <h4>Elige un nodo</h4>
+        <p>Cada disciplina mira el mismo fenómeno con una lente diferente. Explora las seis para completar el mapa.</p>
+      </div>
+    </div>
+    <div class="solo-print" id="mapaPrint"></div>
+
+    <!-- Módulo 4: Lectura crítica -->
+    <h3 style="margin-top:26px">Módulo 4 · Lectura crítica: ¿ciencia sin laboratorio?</h3>
+    <p class="solo-pantalla">Pasa el cursor o enfoca con el teclado las palabras subrayadas para ver su definición.</p>
+    <article class="lectura teoria" id="lectura">
+      <p>Cuando pensamos en «ciencia» solemos imaginar batas blancas, microscopios y experimentos repetibles. Por eso hay quien duda de que la historia o la sociología sean ciencias. Sin embargo, la <span class="glosa" tabindex="0">epistemología<span class="tip">Rama de la filosofía que estudia cómo se produce el conocimiento válido y qué lo distingue de la simple opinión.</span></span> nos recuerda que lo que define a una ciencia no es el laboratorio, sino el método: formular preguntas claras, plantear <span class="glosa" tabindex="0">hipótesis<span class="tip">Respuesta provisional a una pregunta de investigación, que debe ponerse a prueba con evidencia.</span></span>, recoger evidencia de forma sistemática y someter las conclusiones a la crítica de otros investigadores.</p>
+      <p>Las Ciencias Sociales enfrentan un reto particular: estudian a seres humanos que piensan, deciden y cambian de opinión. Un mismo hecho, como la decisión de migrar, tiene al mismo tiempo causas económicas, familiares, culturales y políticas. Por eso sus explicaciones suelen ser probabilísticas: hablan de tendencias y factores, no de leyes exactas como la gravedad.</p>
+      <p>Para acercarse a la <span class="glosa" tabindex="0">objetividad<span class="tip">Esfuerzo por describir y explicar los hechos con base en evidencia, separándolos de los gustos, intereses u opiniones de quien investiga.</span></span>, el investigador social declara sus supuestos, contrasta <span class="glosa" tabindex="0">fuentes primarias<span class="tip">Documentos o testimonios producidos en el momento del hecho o por sus protagonistas: cartas, actas, fotografías, censos, entrevistas.</span></span> con fuentes secundarias, usa datos oficiales como los censos del INE y distingue entre los hechos y sus propias opiniones. A lo largo de su historia, las Ciencias Sociales han desarrollado distintos <span class="glosa" tabindex="0">paradigmas<span class="tip">Modelos o enfoques generales que orientan cómo se investiga: qué preguntas se hacen y qué métodos se consideran válidos.</span></span>: el cuantitativo mide y compara <span class="glosa" tabindex="0">variables<span class="tip">Características que cambian entre personas, lugares o momentos y pueden observarse o medirse, como la edad, el ingreso o el nivel educativo.</span></span> con estadísticas; el cualitativo busca comprender significados mediante entrevistas y observación; el mixto combina ambos.</p>
+      <p>Hoy los grandes problemas de Guatemala, como la desnutrición crónica, la migración, la conflictividad por la tierra o el cambio climático, no caben en una sola disciplina. La <span class="glosa" tabindex="0">interdisciplinariedad<span class="tip">Colaboración entre varias disciplinas que integran sus conceptos y métodos para estudiar un mismo problema.</span></span> permite que historiadores, economistas, antropólogos y geógrafos trabajen juntos para comprenderlos y proponer soluciones. Pensar como científico social es, en el fondo, aprender a preguntar mejor.</p>
+    </article>
+    <div class="solo-print" id="glosarioPrint"></div>
+    <div class="nota nota-naranja teoria"><b>Pausa crítica:</b> ¿qué diferencia hay entre una opinión sobre la migración y una conclusión científica sobre ella? ¿Qué tendría que hacer una persona para que su afirmación sea verificable? Guarda tus ideas: te servirán en la Producción.</div>
+  </section>
+
+  <!-- ===== 4. Práctica ===== -->
+  <section class="card solo-pantalla" aria-labelledby="pra-t">
+    <div class="sec-titulo"><span class="sec-num">03</span><h2 id="pra-t">Práctica</h2></div>
+
+    <div class="bloque-val" id="bloqueA" style="padding:4px">
+      <h3>Actividad A · Casos de investigación: ¿qué disciplina lo estudia?</h3>
+      <p>Lee cada caso y elige la disciplina que lo estudia de forma principal. Después presiona <b>Verificar Respuestas</b>.</p>
+      <div id="practicaA"></div>
+      <div class="acciones">
+        <button class="btn btn-blue" type="button" data-verificar="A">Verificar Respuestas</button>
+        <button class="btn btn-ghost" type="button" data-reintentar="A" hidden>Reintentar</button>
+        <span class="puntaje" id="puntajeA" hidden></span>
+      </div>
+    </div>
+
+    <div class="bloque-val" id="bloqueB" style="padding:4px;margin-top:22px">
+      <h3>Actividad B · Clasifica preguntas de investigación</h3>
+      <p>Asigna cada pregunta a la disciplina que mejor la responde.</p>
+      <div id="practicaB"></div>
+      <div class="acciones">
+        <button class="btn btn-blue" type="button" data-verificar="B">Verificar Respuestas</button>
+        <button class="btn btn-ghost" type="button" data-reintentar="B" hidden>Reintentar</button>
+        <span class="puntaje" id="puntajeB" hidden></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. Producción ===== -->
+  <section class="card solo-pantalla" aria-labelledby="pro-t">
+    <div class="sec-titulo"><span class="sec-num">04</span><h2 id="pro-t">Producción</h2></div>
+    <p>Responde con tus propias palabras. Cada respuesta necesita <b>al menos 50 palabras</b>.</p>
+    <div id="produccion"></div>
+
+    <div class="nota nota-naranja" style="margin-top:20px">
+      <h3 style="margin-bottom:6px">Cápsula de preparación para el foro de Moodle</h3>
+      <p style="margin-bottom:6px">El foro de esta semana es tu <b>presentación sobre una problemática social de tu comunidad</b>. Prepara aquí un borrador con esta estructura:</p>
+      <ol style="margin:0 0 8px">
+        <li>Saluda y preséntate solo con tu nombre de pila y tu municipio.</li>
+        <li>Describe la problemática en dos o tres oraciones.</li>
+        <li>Indica qué disciplina social la explicaría mejor y por qué.</li>
+        <li>Cierra con una pregunta para tus compañeros.</li>
+      </ol>
+      <p style="margin:0;font-size:.88rem"><b>Netiqueta:</b> no publiques nombres, fotografías ni datos personales de otras personas; responde con respeto al menos a dos compañeros.</p>
+    </div>
+    <div class="abierta">
+      <label for="t-foro" class="item-q" style="display:block">Borrador de mi participación en el foro</label>
+      <textarea id="t-foro" data-resp="foro" data-min="35" placeholder="Hola, compañeros…"></textarea>
+      <div class="contador-p" data-contador="t-foro"></div>
+    </div>
+
+    <h3 style="margin-top:20px">Lista de cotejo metacognitiva</h3>
+    <p>Sé honesto contigo: marca una opción en cada fila.</p>
+    <div style="overflow-x:auto">
+      <table class="meta-tabla" id="metaTabla">
+        <thead><tr><th>Criterio</th><th class="c">Sí</th><th class="c">En proceso</th><th class="c">Aún no</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <nav class="pie-nav" aria-label="Navegación entre lecciones">
+    <a class="btn btn-ghost" id="btnAnterior" href="#" aria-disabled="true" tabindex="-1">← Lección Anterior</a>
+    <button class="btn btn-ghost" type="button" id="btnReiniciar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>
+      Reiniciar guía
+    </button>
+    <a class="btn btn-navy" id="btnSiguiente" href="../guia-02/index.html">Siguiente Lección →</a>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" aria-hidden="true"><use href="#egv-iso"/></svg><b>COLEGIO EDUCA GUATE VIRTUAL</b></div>
+    <div>Ciencias Sociales y Formación Ciudadana · Cuarto Bachillerato · Guía 01 de 36 · Ciclo escolar 2027</div>
+  </div>
+</footer>
+
+<div class="toast-zona" id="toasts" aria-live="assertive"></div>
+<div class="modal-fondo" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalT">
+  <div class="modal">
+    <h3 id="modalT">¿Reiniciar la guía?</h3>
+    <p>Se borrarán tus datos, respuestas y puntajes guardados en este navegador. Esta acción no se puede deshacer.</p>
+    <div class="acciones" style="justify-content:flex-end">
+      <button class="btn btn-ghost" type="button" id="modalNo">Cancelar</button>
+      <button class="btn btn-navy" type="button" id="modalSi" style="background:#DC2626">Sí, reiniciar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ===================== CONFIGURACIÓN DE LA GUÍA ===================== */
+var GUIA = {
+  num: '01',
+  clave: 'egv_4bach_sociales_guia_01',
+  minProduccion: 50
+};
+
+var DISCIPLINAS = ['Historia','Sociología','Antropología','Economía','Ciencia política','Geografía'];
+
+var DIAG = [
+  {t:'La historia solo estudia fechas importantes y personajes famosos.', v:'F', e:'La historia estudia procesos de cambio y continuidad de sociedades completas: la vida cotidiana, la economía, las ideas y los conflictos, no solo a los «grandes personajes».'},
+  {t:'La economía estudia cómo las sociedades producen, distribuyen y consumen bienes y servicios que son escasos.', v:'V', e:'Esa es la definición clásica de economía: administrar recursos limitados frente a necesidades crecientes.'},
+  {t:'La antropología estudia únicamente a pueblos antiguos o lejanos.', v:'F', e:'La antropología estudia la cultura humana en toda su diversidad, incluidas las culturas urbanas, juveniles y digitales de hoy.'},
+  {t:'Un mismo problema social puede analizarse desde varias disciplinas a la vez.', v:'V', e:'La migración, la pobreza o la violencia tienen dimensiones económicas, culturales, políticas e históricas: por eso se estudian de forma interdisciplinaria.'}
+];
+
+var FLASH = [
+  {ico:'📜', n:'Historia', obj:'Los procesos de cambio y continuidad de las sociedades a lo largo del tiempo, reconstruidos a partir de fuentes.', q:'¿Cómo y por qué cambió esta sociedad?', gt:'Explicar las causas y los logros de la Revolución de Octubre de 1944.'},
+  {ico:'👥', n:'Sociología', obj:'La estructura de la sociedad: grupos, instituciones, relaciones, normas y desigualdades.', q:'¿Cómo se organiza la sociedad y qué patrones se repiten?', gt:'Analizar las diferencias de oportunidades educativas entre el área urbana y la rural.'},
+  {ico:'🧶', n:'Antropología', obj:'La cultura humana en su diversidad: creencias, idiomas, prácticas y formas de vida; su método distintivo es la etnografía.', q:'¿Qué significado tiene esta práctica para quienes la viven?', gt:'Guatemala reconoce 25 idiomas: 22 mayas, garífuna, xinka y español, según la Ley de Idiomas Nacionales.'},
+  {ico:'💹', n:'Economía', obj:'La producción, distribución y consumo de bienes y servicios escasos, y las decisiones que eso implica.', q:'¿Cómo se usan los recursos limitados y quién se beneficia?', gt:'Medir el peso de las remesas o de exportaciones como el café y el cardamomo.'},
+  {ico:'🏛️', n:'Ciencia política', obj:'El poder, el Estado, el gobierno, los partidos y la participación ciudadana.', q:'¿Quién decide, cómo y con qué legitimidad?', gt:'Estudiar la organización del Estado según la Constitución Política de la República, vigente desde 1986.'},
+  {ico:'🗺️', n:'Geografía', obj:'La relación entre la sociedad y el espacio: territorio, población, recursos y paisaje.', q:'¿Dónde ocurre y por qué allí?', gt:'Analizar los 22 departamentos y 340 municipios del país y su exposición a amenazas naturales.'}
+];
+
+var MAPA = [
+  {n:'Historia', x:20, y:20, q:'¿Desde cuándo y por qué se intensificó la migración guatemalteca hacia Estados Unidos?', f:'Hemerotecas, archivos, testimonios orales y estudios históricos.', d:'Permite ver que la migración tiene etapas: se aceleró en las últimas décadas del siglo XX por la violencia del conflicto armado y las crisis económicas.'},
+  {n:'Sociología', x:640, y:20, q:'¿Cómo cambian la familia y la comunidad cuando uno de sus miembros migra?', f:'Encuestas de hogares, entrevistas y grupos focales.', d:'Estudia las familias transnacionales, el papel de abuelas y madres en la crianza y las nuevas aspiraciones de los jóvenes.'},
+  {n:'Antropología', x:0, y:200, q:'¿Qué ocurre con la identidad, el idioma y las fiestas patronales en comunidades que viven entre dos países?', f:'Etnografía y observación participante.', d:'Observa cómo las comunidades mantienen tradiciones a distancia y cómo cambian las formas de vestir, construir o celebrar.'},
+  {n:'Economía', x:660, y:200, q:'¿Qué efecto tienen las remesas en el consumo, la pobreza y la economía nacional?', f:'Estadísticas del Banco de Guatemala y encuestas del INE.', d:'Mide el flujo de divisas, su uso en alimentación, vivienda o educación y la dependencia de los hogares respecto a ese ingreso.'},
+  {n:'Ciencia política', x:20, y:380, q:'¿Qué leyes, políticas y acuerdos entre Estados influyen en la migración y en los derechos de las personas migrantes?', f:'Leyes, tratados, informes institucionales y declaraciones oficiales.', d:'Analiza, por ejemplo, el Código de Migración, Decreto 44-2016, y la protección consular de guatemaltecos en el exterior.'},
+  {n:'Geografía', x:640, y:380, q:'¿De qué departamentos sale más población y qué rutas sigue?', f:'Mapas temáticos, censos del INE y sistemas de información geográfica.', d:'Representa en mapas los lugares de origen, tránsito y destino, y los relaciona con pobreza, clima y acceso a servicios.'}
+];
+
+var PA = [
+  {c:'Un equipo analiza cartas, periódicos y actas de 1944 para explicar por qué cayó el gobierno de Jorge Ubico.', o:['Economía','Historia','Geografía','Antropología'], k:1, e:'Es Historia: reconstruye un proceso del pasado a partir de fuentes primarias de la época y explica sus causas.'},
+  {c:'Una investigadora convive varios meses en una comunidad q’eqchi’ de Alta Verapaz para comprender los rituales asociados a la siembra del maíz.', o:['Antropología','Sociología','Ciencia política','Historia'], k:0, e:'Es Antropología: convivir con la comunidad y observar sus prácticas desde dentro es la etnografía, método propio de esta disciplina.'},
+  {c:'Un estudio calcula cómo ha variado el costo de la canasta básica alimentaria y su efecto en el poder adquisitivo de los hogares.', o:['Sociología','Geografía','Economía','Ciencia política'], k:2, e:'Es Economía: analiza precios, ingresos y consumo, es decir, cómo los hogares administran recursos escasos.'},
+  {c:'Un equipo compara la participación electoral en las últimas elecciones generales y analiza cómo los partidos forman alianzas en el Congreso.', o:['Geografía','Ciencia política','Antropología','Economía'], k:1, e:'Es Ciencia política: estudia el poder, los partidos y el funcionamiento de las instituciones. Aunque podría usar mapas, su pregunta central es política.'},
+  {c:'Se elabora un mapa que relaciona la pérdida de bosque en Petén con el avance de la frontera agrícola y la apertura de caminos.', o:['Historia','Economía','Sociología','Geografía'], k:3, e:'Es Geografía: explica la transformación del territorio y la relación entre sociedad y espacio usando mapas e imágenes satelitales.'},
+  {c:'Una encuesta a jóvenes de 16 a 18 años pregunta cómo las redes sociales influyen en sus amistades y en su sentido de pertenencia a grupos.', o:['Sociología','Antropología','Historia','Economía'], k:0, e:'Es Sociología: estudia relaciones, grupos y patrones de comportamiento colectivo, y la encuesta es una de sus técnicas típicas.'}
+];
+
+var PB = [
+  {t:'¿Cómo influyó la inflación en el precio del frijol durante el último año?', k:'Economía', e:'Precios, inflación y consumo son objeto de la economía.'},
+  {t:'¿Qué significado tiene el güipil para las mujeres de una comunidad kaqchikel?', k:'Antropología', e:'Busca el significado cultural de una práctica desde la mirada de sus protagonistas.'},
+  {t:'¿Qué cambios provocó la Reforma Agraria, Decreto 900, en la tenencia de la tierra?', k:'Historia', e:'Analiza las consecuencias de un proceso del pasado, ocurrido durante el gobierno de Jacobo Árbenz.'},
+  {t:'¿Qué zonas del país tienen más población expuesta a inundaciones y deslizamientos?', k:'Geografía', e:'Relaciona la distribución de la población con las características del territorio.'},
+  {t:'¿Qué mecanismos tiene la ciudadanía para fiscalizar el uso del presupuesto municipal?', k:'Ciencia política', e:'Trata sobre poder público, participación y control ciudadano del gobierno.'},
+  {t:'¿Cómo influye el nivel educativo de los padres en el abandono escolar de los jóvenes?', k:'Sociología', e:'Estudia cómo la posición social de la familia condiciona las oportunidades: un tema central de la sociología.'},
+  {t:'¿Qué causas internas y externas llevaron a la Independencia de Centroamérica en 1821?', k:'Historia', e:'Explica las causas de un acontecimiento del pasado a partir de fuentes de la época.'},
+  {t:'¿Qué formas de organización crean los vendedores de la economía informal en los mercados municipales?', k:'Sociología', e:'Se interesa por los grupos, sus normas y sus redes de cooperación. La economía estudiaría sus ingresos; aquí la pregunta es sobre la organización social.'}
+];
+
+var PROD = [
+  {id:'prod_1', q:'Analiza: elige un problema de tu comunidad, por ejemplo la falta de agua, la inseguridad vial o la migración, y explica cómo lo estudiarían al menos tres disciplinas. Indica la pregunta que haría cada una y la fuente que usaría.'},
+  {id:'prod_2', q:'Evalúa: alguien afirma que «las Ciencias Sociales no son ciencias porque no hacen experimentos de laboratorio». ¿Estás de acuerdo? Argumenta usando al menos dos características de las Ciencias Sociales estudiadas en esta guía.'},
+  {id:'prod_3', q:'Propón: si fueras parte de un equipo que debe reducir la desnutrición crónica en un municipio de Guatemala, ¿por qué convendría un enfoque interdisciplinario? Describe cómo colaborarían dos disciplinas distintas.'}
+];
+
+var META = [
+  'Puedo explicar con mis palabras cuál es el objeto de estudio de las Ciencias Sociales.',
+  'Distingo qué estudia cada disciplina: historia, sociología, antropología, economía, ciencia política y geografía.',
+  'Puedo formular una pregunta de investigación desde distintas disciplinas sobre un mismo problema.',
+  'Reconozco la diferencia entre una opinión y una afirmación basada en evidencia.',
+  'Revisé mis respuestas y corregí mis errores usando la retroalimentación.'
+];
+
+var MSG_ORIGINAL = 'En Colegio EducaGuate Virtual valoramos tu pensamiento original. Redacta tus respuestas con tus propias palabras.';
+
+/* ===================== ESTADO Y ALMACENAMIENTO ===================== */
+function estadoVacio(){
+  return {guia:GUIA.num, estudiante:{nombre:'',carne:'',grado:'Cuarto Bachillerato',seccion:'',fecha:''}, respuestas:{}, practicas:{A:{resp:{},verificado:false,puntaje:0,max:PA.length,intentos:0}, B:{resp:{},verificado:false,puntaje:0,max:PB.length,intentos:0}}, puntajes:{A:null,B:null,total:null,max:PA.length+PB.length}, mapa:[], actualizado:null};
+}
+var S = estadoVacio();
+function cargar(){
+  try{
+    var raw = localStorage.getItem(GUIA.clave);
+    if(!raw) return;
+    var o = JSON.parse(raw);
+    if(!o || typeof o !== 'object') return;
+    var base = estadoVacio();
+    S = base;
+    if(o.estudiante) for(var k in o.estudiante) S.estudiante[k] = o.estudiante[k];
+    if(o.respuestas) S.respuestas = o.respuestas;
+    ['A','B'].forEach(function(p){ if(o.practicas && o.practicas[p]) for(var k2 in o.practicas[p]) S.practicas[p][k2] = o.practicas[p][k2]; });
+    if(o.puntajes) S.puntajes = o.puntajes;
+    if(Array.isArray(o.mapa)) S.mapa = o.mapa;
+  }catch(e){ S = estadoVacio(); }
+}
+var tGuardar = null;
+function guardar(){
+  clearTimeout(tGuardar);
+  tGuardar = setTimeout(guardarYa, 250);
+}
+function guardarYa(){
+  S.actualizado = new Date().toISOString();
+  S.puntajes = {
+    A: S.practicas.A.verificado ? S.practicas.A.puntaje : null,
+    B: S.practicas.B.verificado ? S.practicas.B.puntaje : null,
+    total: (S.practicas.A.verificado && S.practicas.B.verificado) ? S.practicas.A.puntaje + S.practicas.B.puntaje : null,
+    max: PA.length + PB.length
+  };
+  try{ localStorage.setItem(GUIA.clave, JSON.stringify(S)); }catch(e){}
+}
+
+/* ===================== UTILIDADES ===================== */
+function $(s,c){return (c||document).querySelector(s);}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
+function palabras(t){t=(t||'').trim(); return t ? t.split(/\s+/).filter(function(w){return /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]/.test(w);}).length : 0;}
+var ultimoToast = {txt:'', t:0};
+function toast(html, tipo, ms){
+  var now = Date.now();
+  if(html === ultimoToast.txt && now - ultimoToast.t < 1800) return;
+  ultimoToast = {txt:html, t:now};
+  var z = $('#toasts');
+  var d = document.createElement('div');
+  d.className = 'toast' + (tipo === 'error' ? ' error' : '');
+  d.setAttribute('role', tipo === 'error' ? 'alert' : 'status');
+  d.innerHTML = html;
+  z.appendChild(d);
+  while(z.children.length > 3) z.removeChild(z.firstChild);
+  setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, ms || 4200);
+}
+function autoAjustar(ta){ ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight + 4, 120) + 'px'; }
+function hoyISO(){ var d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+
+/* ===================== RENDER DE CONTENIDO ===================== */
+function renderDiag(){
+  var h = '';
+  DIAG.forEach(function(it,i){
+    var n = 'diag_' + (i+1);
+    h += '<div class="item" id="it-'+n+'"><div class="item-q">'+(i+1)+'. '+esc(it.t)+'</div><div class="opciones fila">'+
+      ['V','F'].map(function(v){return '<label class="op"><input type="radio" name="'+n+'" value="'+v+'" data-resp="'+n+'"> '+(v==='V'?'Verdadero':'Falso')+'</label>';}).join('')+
+      '</div><div class="fb" id="fb-'+n+'"></div></div>';
+  });
+  $('#diag').innerHTML = h;
+}
+function feedbackDiag(i){
+  var n = 'diag_' + (i+1), r = S.respuestas[n], fb = $('#fb-'+n);
+  if(!r){ fb.className = 'fb'; fb.innerHTML=''; return; }
+  var ok = r === DIAG[i].v;
+  fb.className = 'fb ' + (ok ? 'ok' : 'mal');
+  fb.innerHTML = (ok ? '✔ <b>Correcto.</b> ' : '✘ <b>Revisa:</b> la afirmación es '+(DIAG[i].v==='V'?'verdadera':'falsa')+'. ') + esc(DIAG[i].e);
+}
+function renderFlash(){
+  $('#flashcards').innerHTML = FLASH.map(function(f,i){
+    return '<button type="button" class="fc" aria-pressed="false" aria-label="Tarjeta '+esc(f.n)+': presiona para girar"><div class="fc-inner">'+
+      '<div class="fc-cara fc-frente"><div class="ico" aria-hidden="true">'+f.ico+'</div><h3>'+esc(f.n)+'</h3><small>Toca para girar</small></div>'+
+      '<div class="fc-cara fc-dorso"><h4>'+esc(f.n)+'</h4><p><b>Estudia:</b> '+esc(f.obj)+'</p><p><b>Pregunta clave:</b> '+esc(f.q)+'</p><p><b>En Guatemala:</b> '+esc(f.gt)+'</p></div>'+
+      '</div></button>';
+  }).join('');
+  $$('.fc').forEach(function(b){
+    b.addEventListener('click', function(){ var g = b.classList.toggle('girada'); b.setAttribute('aria-pressed', g ? 'true':'false'); });
+  });
+}
+function renderMapa(){
+  var W=900,H=460,cx=450,cy=230;
+  var s = '<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Mapa conceptual sobre la migración">';
+  MAPA.forEach(function(m){ s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+(m.x+120)+'" y2="'+(m.y+32)+'" stroke="#1B2A4A" stroke-width="2" stroke-dasharray="6 5" opacity=".55"/>'; });
+  s += '<g><rect x="'+(cx-130)+'" y="'+(cy-44)+'" width="260" height="88" rx="18" fill="#1B2A4A"/><text x="'+cx+'" y="'+(cy-6)+'" text-anchor="middle" fill="#fff" font-weight="800" font-size="20">Migración y remesas</text><text x="'+cx+'" y="'+(cy+20)+'" text-anchor="middle" fill="#F57C00" font-weight="700" font-size="15">un hecho social</text></g>';
+  MAPA.forEach(function(m,i){
+    s += '<g class="nodo" tabindex="0" role="button" data-i="'+i+'" aria-label="Disciplina '+esc(m.n)+'"><rect x="'+m.x+'" y="'+m.y+'" width="240" height="64" rx="14"/><text x="'+(m.x+120)+'" y="'+(m.y+39)+'" text-anchor="middle">'+esc(m.n)+'</text></g>';
+  });
+  s += '</svg>';
+  $('#mapa').innerHTML = s;
+  $$('.nodo').forEach(function(g){
+    var abrir = function(){ mostrarNodo(+g.getAttribute('data-i')); };
+    g.addEventListener('click', abrir);
+    g.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abrir(); } });
+  });
+  $('#mapaPrint').innerHTML = '<h4 class="print-sub">Detalle del mapa conceptual</h4><ul>' + MAPA.map(function(m){return '<li><b>'+esc(m.n)+':</b> '+esc(m.q)+' <i>Fuentes:</i> '+esc(m.f)+'</li>';}).join('') + '</ul>';
+  pintarMapa();
+}
+function mostrarNodo(i){
+  var m = MAPA[i];
+  $('#mapaPanel').innerHTML = '<h4>'+esc(m.n)+'</h4><p><b>Pregunta:</b> '+esc(m.q)+'</p><p><b>Fuentes:</b> '+esc(m.f)+'</p><p style="margin:0">'+esc(m.d)+'</p>';
+  if(S.mapa.indexOf(i) < 0){ S.mapa.push(i); guardar(); }
+  $$('.nodo').forEach(function(g){ g.classList.toggle('activo', +g.getAttribute('data-i') === i); });
+  pintarMapa();
+}
+function pintarMapa(){
+  $$('.nodo').forEach(function(g){ g.classList.toggle('visto', S.mapa.indexOf(+g.getAttribute('data-i')) >= 0); });
+  $('#mapaCont').textContent = 'Nodos explorados: ' + S.mapa.length + ' de ' + MAPA.length + (S.mapa.length === MAPA.length ? ' ✔' : '');
+}
+function renderGlosarioPrint(){
+  $('#glosarioPrint').innerHTML = '<h4 class="print-sub">Glosario</h4><ul>' + $$('#lectura .glosa').map(function(g){ var tip = $('.tip', g); return '<li><b>'+esc(g.firstChild.textContent)+':</b> '+esc(tip.textContent)+'</li>'; }).join('') + '</ul>';
+}
+function renderPA(){
+  $('#practicaA').innerHTML = PA.map(function(it,i){
+    return '<div class="item" id="pa-'+i+'"><div class="item-q">Caso '+(i+1)+'. '+esc(it.c)+'</div><div class="opciones">'+
+      it.o.map(function(op,j){ return '<label class="op"><input type="radio" name="pa_'+i+'" value="'+j+'" data-pr="A" data-i="'+i+'"> '+esc(op)+'</label>'; }).join('')+
+      '</div><div class="fb" id="fbA-'+i+'"></div></div>';
+  }).join('');
+}
+function renderPB(){
+  var opts = '<option value="">Elige una disciplina…</option>' + DISCIPLINAS.map(function(d){return '<option>'+esc(d)+'</option>';}).join('');
+  $('#practicaB').innerHTML = PB.map(function(it,i){
+    return '<div class="item" id="pb-'+i+'"><div class="clasif"><div class="item-q" style="margin:0"><label for="sel-pb-'+i+'">'+(i+1)+'. '+esc(it.t)+'</label></div><select id="sel-pb-'+i+'" data-pr="B" data-i="'+i+'">'+opts+'</select></div><div class="fb" id="fbB-'+i+'"></div></div>';
+  }).join('');
+}
+function renderProd(){
+  $('#produccion').innerHTML = PROD.map(function(p,i){
+    return '<div class="abierta"><label for="t-'+p.id+'" class="item-q" style="display:block">Pregunta '+(i+1)+'. '+esc(p.q)+'</label>'+
+      '<textarea id="t-'+p.id+'" data-resp="'+p.id+'" data-min="'+GUIA.minProduccion+'" placeholder="Redacta tu respuesta…"></textarea><div class="contador-p" data-contador="t-'+p.id+'"></div></div>';
+  }).join('');
+}
+function renderMeta(){
+  $('#metaTabla tbody').innerHTML = META.map(function(m,i){
+    var n='meta_'+(i+1);
+    return '<tr id="tr-'+n+'"><td>'+esc(m)+'</td>' + ['Sí','En proceso','Aún no'].map(function(v){ return '<td class="c"><input type="radio" name="'+n+'" value="'+v+'" data-resp="'+n+'" aria-label="'+esc(v)+'"></td>'; }).join('') + '</tr>';
+  }).join('');
+}
+
+/* ===================== PRÁCTICAS ===================== */
+function datosPractica(p){ return p === 'A' ? PA : PB; }
+function controlesPractica(p){ return $$('[data-pr="'+p+'"]'); }
+function pintarPractica(p){
+  var st = S.practicas[p], items = datosPractica(p);
+  controlesPractica(p).forEach(function(c){
+    var i = +c.getAttribute('data-i');
+    if(c.type === 'radio') c.checked = String(st.resp[i]) === c.value;
+    else c.value = st.resp[i] || '';
+    c.disabled = !!st.verificado;
+  });
+  actualizarSel();
+  items.forEach(function(it,i){
+    var box = $('#p'+p.toLowerCase()+'-'+i), fb = $('#fb'+p+'-'+i);
+    box.classList.remove('correcto','incorrecto');
+    if(!st.verificado){ fb.className='fb'; fb.innerHTML=''; return; }
+    var r = st.resp[i], ok, correcta;
+    if(p === 'A'){ ok = +r === it.k; correcta = it.o[it.k]; } else { ok = r === it.k; correcta = it.k; }
+    box.classList.add(ok ? 'correcto' : 'incorrecto');
+    fb.className = 'fb ' + (ok ? 'ok' : 'mal');
+    fb.innerHTML = (ok ? '✔ <b>Correcto.</b> ' : '✘ <b>Incorrecto.</b> La respuesta adecuada es <b>'+esc(correcta)+'</b>. ') + esc(it.e);
+  });
+  var pj = $('#puntaje'+p), rb = $('[data-reintentar="'+p+'"]'), vb = $('[data-verificar="'+p+'"]');
+  if(st.verificado){
+    pj.hidden = false; pj.textContent = 'Puntaje: ' + st.puntaje + ' / ' + st.max + ' · Intento ' + st.intentos;
+    rb.hidden = false; vb.disabled = true;
+  } else { pj.hidden = true; rb.hidden = true; vb.disabled = false; }
+}
+function verificar(p){
+  var st = S.practicas[p], items = datosPractica(p), faltan = [];
+  items.forEach(function(it,i){ if(st.resp[i] === undefined || st.resp[i] === '') faltan.push(i); });
+  $$('#bloque'+p+' .item').forEach(function(b){ b.classList.remove('egv-err'); });
+  if(faltan.length){
+    faltan.forEach(function(i){ $('#p'+p.toLowerCase()+'-'+i).classList.add('egv-err'); });
+    $('#p'+p.toLowerCase()+'-'+faltan[0]).scrollIntoView({behavior:'smooth', block:'center'});
+    toast('Responde todos los ítems de la Actividad '+p+' antes de verificar. Faltan '+faltan.length+'.', 'error');
+    return;
+  }
+  var pts = 0;
+  items.forEach(function(it,i){ var r = st.resp[i]; if(p==='A' ? +r === it.k : r === it.k) pts++; });
+  st.puntaje = pts; st.verificado = true; st.intentos = (st.intentos||0) + 1;
+  pintarPractica(p); guardarYa(); progreso();
+  toast('Actividad '+p+': obtuviste '+pts+' de '+items.length+'. Lee la retroalimentación de cada ítem.' + (pts < items.length ? ' Puedes reintentar.' : ''), pts === items.length ? '' : 'error');
+}
+function reintentar(p){
+  var st = S.practicas[p];
+  st.resp = {}; st.verificado = false; st.puntaje = 0;
+  pintarPractica(p); guardarYa(); progreso();
+  var first = controlesPractica(p)[0]; if(first) first.focus({preventScroll:false});
+}
+function actualizarSel(){ $$('.op').forEach(function(l){ var i=$('input',l); l.classList.toggle('sel', !!(i && i.checked)); }); }
+
+/* ===================== VINCULACIÓN DE CAMPOS ===================== */
+function vincular(){
+  $$('[data-est]').forEach(function(el){
+    var k = el.getAttribute('data-est');
+    if(S.estudiante[k]) el.value = S.estudiante[k];
+    if(k === 'fecha' && !el.value){ el.value = hoyISO(); S.estudiante.fecha = el.value; }
+    if(k === 'grado' && !el.value){ el.value = 'Cuarto Bachillerato'; }
+    S.estudiante[k] = el.value;
+    var ev = (el.tagName === 'SELECT' || el.type === 'date') ? 'change' : 'input';
+    el.addEventListener(ev, function(){ S.estudiante[k] = el.value.trim() ? el.value : ''; quitarError(el); guardar(); progreso(); });
+    if(ev !== 'change') el.addEventListener('change', function(){ S.estudiante[k] = el.value; guardar(); progreso(); });
+  });
+  $$('[data-resp]').forEach(function(el){
+    var k = el.getAttribute('data-resp');
+    if(el.type === 'radio'){
+      el.checked = S.respuestas[k] === el.value;
+      el.addEventListener('change', function(){
+        if(el.checked){ S.respuestas[k] = el.value; }
+        quitarError(el); actualizarSel();
+        if(k.indexOf('diag_') === 0) feedbackDiag(+k.split('_')[1]-1);
+        guardar(); progreso();
+      });
+    } else {
+      el.value = S.respuestas[k] || '';
+      el.addEventListener('input', function(){ S.respuestas[k] = el.value; if(el.tagName==='TEXTAREA'){ autoAjustar(el); contar(el); } quitarError(el); guardar(); progreso(); });
+    }
+  });
+  $$('[data-pr]').forEach(function(el){
+    var p = el.getAttribute('data-pr'), i = +el.getAttribute('data-i');
+    el.addEventListener('change', function(){
+      if(S.practicas[p].verificado) return;
+      S.practicas[p].resp[i] = el.value;
+      var box = el.closest('.item'); if(box) box.classList.remove('egv-err');
+      actualizarSel(); guardar(); progreso();
+    });
+  });
+  $$('[data-verificar]').forEach(function(b){ b.addEventListener('click', function(){ verificar(b.getAttribute('data-verificar')); }); });
+  $$('[data-reintentar]').forEach(function(b){ b.addEventListener('click', function(){ reintentar(b.getAttribute('data-reintentar')); }); });
+  DIAG.forEach(function(_,i){ feedbackDiag(i); });
+  pintarPractica('A'); pintarPractica('B');
+  actualizarSel();
+  $$('textarea').forEach(function(t){ autoAjustar(t); contar(t); });
+}
+function contar(ta){
+  var c = $('[data-contador="'+ta.id+'"]'); if(!c) return;
+  var n = palabras(ta.value), min = +ta.getAttribute('data-min');
+  c.textContent = n + ' / ' + min + ' palabras' + (n >= min ? ' ✔ mínimo alcanzado' : ' · faltan ' + (min - n));
+  c.classList.toggle('cumple', n >= min);
+}
+function quitarError(el){
+  el.classList.remove('egv-err');
+  var c = el.closest('.campo, .item, tr, .bloque-val'); if(c) c.classList.remove('egv-err');
+}
+
+/* ===================== VALIDACIÓN Y PROGRESO ===================== */
+function requisitos(){
+  var r = [];
+  var e = S.estudiante;
+  r.push({ok: palabras(e.nombre) >= 2, el:'#c-nombre', foco:'#f-nombre', txt:'Escribe tu nombre completo, nombres y apellidos.'});
+  r.push({ok: !!(e.carne||'').trim(), el:'#c-carne', foco:'#f-carne', txt:'Escribe tu número de carné.'});
+  r.push({ok: !!(e.grado||'').trim(), el:'#c-grado', foco:'#f-grado', txt:'Indica tu grado.'});
+  r.push({ok: !!e.seccion, el:'#c-seccion', foco:'#f-seccion', txt:'Elige tu sección.'});
+  r.push({ok: !!e.fecha, el:'#c-fecha', foco:'#f-fecha', txt:'Indica la fecha.'});
+  DIAG.forEach(function(_,i){ var n='diag_'+(i+1); r.push({ok: !!S.respuestas[n], el:'#it-'+n, txt:'Responde la afirmación '+(i+1)+' de la actividad diagnóstica.'}); });
+  $$('textarea[data-resp]').forEach(function(t){
+    var min = +t.getAttribute('data-min'), n = palabras(S.respuestas[t.getAttribute('data-resp')]);
+    var lab = $('label[for="'+t.id+'"]'); var nom = lab ? lab.textContent.split('.')[0].split(':')[0] : 'Respuesta';
+    r.push({ok: n >= min, el:'#'+t.id, foco:'#'+t.id, txt: nom.slice(0,60) + ': necesita al menos ' + min + ' palabras, llevas ' + n + '.'});
+  });
+  r.push({ok: S.practicas.A.verificado, el:'#bloqueA', txt:'Resuelve y verifica la Actividad A.'});
+  r.push({ok: S.practicas.B.verificado, el:'#bloqueB', txt:'Resuelve y verifica la Actividad B.'});
+  META.forEach(function(_,i){ var n='meta_'+(i+1); r.push({ok: !!S.respuestas[n], el:'#tr-'+n, txt:'Completa la fila '+(i+1)+' de la lista de cotejo.'}); });
+  return r;
+}
+function progreso(){
+  var r = requisitos(), ok = r.filter(function(x){return x.ok;}).length;
+  var pct = Math.round(ok / r.length * 100);
+  $('#progresoBarra').style.width = pct + '%';
+  $('#progreso').setAttribute('aria-valuenow', pct);
+  $('#progresoTxt').textContent = 'Progreso: ' + pct + ' %';
+  return r;
+}
+function validar(){
+  var r = progreso(), pend = r.filter(function(x){return !x.ok;});
+  $$('.egv-err').forEach(function(x){ x.classList.remove('egv-err'); });
+  if(!pend.length) return true;
+  pend.forEach(function(p){ var el = $(p.el); if(el) el.classList.add('egv-err'); });
+  var primero = $(pend[0].el);
+  if(primero){
+    primero.scrollIntoView({behavior:'smooth', block:'center'});
+    if(pend[0].foco){ var f = $(pend[0].foco); if(f) setTimeout(function(){ try{ f.focus({preventScroll:true}); }catch(e){ f.focus(); } }, 450); }
+  }
+  var lista = pend.slice(0,6).map(function(p){return '<li>'+esc(p.txt)+'</li>';}).join('');
+  toast('<b>Aún no puedes descargar la evidencia.</b> Te faltan ' + pend.length + ' elemento' + (pend.length>1?'s':'') + ', marcados en rojo:<ul>' + lista + (pend.length>6?'<li>…y '+(pend.length-6)+' más.</li>':'') + '</ul>', 'error', 7500);
+  return false;
+}
+
+/* ===================== EVIDENCIA PARA IMPRESIÓN ===================== */
+function prepararEvidencia(){
+  var e = S.estudiante, fmtFecha = e.fecha;
+  try{ if(e.fecha){ var p = e.fecha.split('-'); fmtFecha = new Date(+p[0], +p[1]-1, +p[2]).toLocaleDateString('es-GT', {day:'numeric', month:'long', year:'numeric'}); } }catch(x){}
+  $('#ev-nombre').textContent = e.nombre || '—';
+  $('#ev-carne').textContent = e.carne || '—';
+  $('#ev-grado').textContent = (e.grado || '—') + ' · Sección ' + (e.seccion || '—');
+  $('#ev-fecha').textContent = fmtFecha || '—';
+  $('#ev-generada').textContent = new Date().toLocaleString('es-GT', {day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
+  var A = S.practicas.A, B = S.practicas.B;
+  var tot = (A.verificado ? A.puntaje : 0) + (B.verificado ? B.puntaje : 0), max = PA.length + PB.length;
+  $('#ev-puntaje').textContent = 'Actividad A: ' + (A.verificado ? A.puntaje + ' / ' + A.max + ', intento ' + A.intentos : 'sin verificar') + ' · Actividad B: ' + (B.verificado ? B.puntaje + ' / ' + B.max + ', intento ' + B.intentos : 'sin verificar') + ' · Total: ' + tot + ' / ' + max + ' = ' + Math.round(tot/max*100) + ' %';
+  var pend = requisitos().filter(function(x){return !x.ok;}).length;
+  $('#ev-estado').innerHTML = pend ? '<span class="sello pend">Evidencia incompleta: faltan ' + pend + ' elementos</span>' : '<span class="sello">Guía completa y validada</span>';
+
+  var h = '<h3>Actividad diagnóstica</h3><ol>' + DIAG.map(function(d,i){ var r = S.respuestas['diag_'+(i+1)]; return '<li>'+esc(d.t)+' <b>Respuesta:</b> '+(r ? (r==='V'?'Verdadero':'Falso') + (r===d.v?' ✔':' ✘') : '—')+'</li>'; }).join('') + '</ol>';
+  h += '<p><b>Problema social de mi comunidad:</b></p><div class="resp">' + esc(S.respuestas.diag_texto || '—') + '</div>';
+  h += '<h3>Práctica · Actividad A</h3><ol>' + PA.map(function(it,i){ var r = A.resp[i]; var t = (r!==undefined && r!=='') ? it.o[+r] : '—'; return '<li>'+esc(it.c)+' <b>Respuesta:</b> '+esc(t)+(A.verificado ? (+r===it.k?' ✔':' ✘ · correcta: '+esc(it.o[it.k])) : '')+'</li>'; }).join('') + '</ol>';
+  h += '<h3>Práctica · Actividad B</h3><ol>' + PB.map(function(it,i){ var r = B.resp[i] || '—'; return '<li>'+esc(it.t)+' <b>Respuesta:</b> '+esc(r)+(B.verificado ? (r===it.k?' ✔':' ✘ · correcta: '+esc(it.k)) : '')+'</li>'; }).join('') + '</ol>';
+  h += '<h3>Producción</h3>' + PROD.map(function(p,i){ var t = S.respuestas[p.id] || ''; return '<p><b>Pregunta '+(i+1)+'.</b> '+esc(p.q)+' <i>· '+palabras(t)+' palabras</i></p><div class="resp">'+esc(t || '—')+'</div>'; }).join('');
+  h += '<p><b>Borrador para el foro</b> <i>· '+palabras(S.respuestas.foro)+' palabras</i></p><div class="resp">'+esc(S.respuestas.foro || '—')+'</div>';
+  h += '<h3>Lista de cotejo metacognitiva</h3><ol>' + META.map(function(m,i){ return '<li>'+esc(m)+' <b>'+esc(S.respuestas['meta_'+(i+1)] || '—')+'</b></li>'; }).join('') + '</ol>';
+  h += '<p class="salto" style="font-size:9pt;color:#555">A continuación se incluye el contenido de la guía estudiado.</p>';
+  $('#ev-registro').innerHTML = h;
+}
+window.addEventListener('beforeprint', prepararEvidencia);
+
+/* ===================== PANTALLA COMPLETA ===================== */
+function enFS(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+function etiquetaFS(on){ $('#btnFSTxt').textContent = on ? 'Salir de Pantalla Completa' : 'Modo Pantalla Completa'; $('#btnFS').setAttribute('aria-pressed', on ? 'true':'false'); }
+function pseudoFS(forzar){
+  var on = typeof forzar === 'boolean' ? forzar : !document.body.classList.contains('pseudo-fs');
+  document.body.classList.toggle('pseudo-fs', on); etiquetaFS(on);
+  if(on) toast('Tu navegador o Moodle no permite la pantalla completa real aquí; activamos el modo de lectura ampliada.');
+}
+$('#btnFS').addEventListener('click', function(){
+  if(document.body.classList.contains('pseudo-fs')){ pseudoFS(false); return; }
+  if(enFS()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+  var el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+  var permitido = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+  if(!req || !permitido){ pseudoFS(true); return; }
+  try{ var pr = req.call(el); if(pr && pr.catch) pr.catch(function(){ pseudoFS(true); }); }catch(e){ pseudoFS(true); }
+});
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){ document.addEventListener(ev, function(){ etiquetaFS(enFS()); }); });
+
+/* ===================== PESTAÑAS ===================== */
+var tabs = $$('.tab');
+function activarTab(t){
+  tabs.forEach(function(x){ var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#'+x.getAttribute('aria-controls')).classList.toggle('activo', on); });
+}
+tabs.forEach(function(t,i){
+  t.addEventListener('click', function(){ activarTab(t); });
+  t.addEventListener('keydown', function(e){
+    var j = e.key === 'ArrowRight' ? (i+1)%tabs.length : e.key === 'ArrowLeft' ? (i-1+tabs.length)%tabs.length : -1;
+    if(j >= 0){ e.preventDefault(); activarTab(tabs[j]); tabs[j].focus(); }
+  });
+});
+
+/* ===================== ANTI-PLAGIO ===================== */
+['copy','cut','paste','contextmenu','drop'].forEach(function(t){
+  document.addEventListener(t, function(e){ e.preventDefault(); toast(MSG_ORIGINAL); }, true);
+});
+document.addEventListener('dragstart', function(e){ e.preventDefault(); }, true);
+document.addEventListener('keydown', function(e){
+  var k = (e.key || '').toLowerCase();
+  if((e.ctrlKey || e.metaKey) && ['c','v','x','u'].indexOf(k) >= 0){ e.preventDefault(); e.stopPropagation(); toast(MSG_ORIGINAL); }
+  if(e.shiftKey && k === 'insert'){ e.preventDefault(); toast(MSG_ORIGINAL); }
+}, true);
+
+/* ===================== BOTONES ===================== */
+$('#btnPDF').addEventListener('click', function(){
+  if(!validar()) return;
+  guardarYa(); prepararEvidencia();
+  toast('Todo está completo. En la ventana de impresión elige «Guardar como PDF» y sube el archivo a Moodle.');
+  setTimeout(function(){ window.print(); }, 350);
+});
+var modal = $('#modal');
+$('#btnReiniciar').addEventListener('click', function(){ modal.classList.add('abierto'); $('#modalNo').focus(); });
+$('#modalNo').addEventListener('click', function(){ modal.classList.remove('abierto'); });
+modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('abierto'); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') modal.classList.remove('abierto'); });
+$('#modalSi').addEventListener('click', function(){
+  try{ localStorage.removeItem(GUIA.clave); }catch(e){}
+  location.reload();
+});
+$('#btnAnterior').addEventListener('click', function(e){ if(this.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+window.addEventListener('resize', function(){ $$('textarea').forEach(autoAjustar); });
+$$('.glosa').forEach(function(g){
+  var ajustar = function(){
+    var tip = $('.tip', g); tip.style.left = '0px';
+    var r = tip.getBoundingClientRect(), max = document.documentElement.clientWidth - 8;
+    if(r.right > max) tip.style.left = (max - r.right) + 'px';
+    r = tip.getBoundingClientRect(); if(r.left < 8) tip.style.left = (parseFloat(tip.style.left) + 8 - r.left) + 'px';
+  };
+  g.addEventListener('mouseenter', ajustar); g.addEventListener('focus', ajustar);
+});
+
+/* ===================== INICIO ===================== */
+cargar();
+renderDiag(); renderFlash(); renderMapa(); renderGlosarioPrint(); renderPA(); renderPB(); renderProd(); renderMeta();
+vincular();
+guardarYa();
+progreso();
+})();
+</script>
+</body>
+</html>
