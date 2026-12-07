@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio Visual 01 · Las Ciencias Sociales en imágenes · Cuarto Bachillerato</title>
+<style>
+:root{--egv-navy:#1B2A4A;--egv-blue:#2563EB;--egv-orange:#F57C00;--egv-white:#FFFFFF;--egv-gray:#F3F4F6;--egv-red:#DC2626;--egv-line:#D7DCE5;--egv-soft-blue:#E8EFFD;--egv-soft-orange:#FFF1E0;--radius:14px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--egv-gray);color:var(--egv-navy);font-size:16px;line-height:1.6}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+p{margin:0 0 .9em}
+a{color:var(--egv-blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.teoria{-webkit-user-select:none;user-select:none}
+.cintillo{background:var(--egv-navy);color:#fff;font-size:.72rem;letter-spacing:.12em;text-align:center;padding:6px 10px;font-weight:700}
+.cintillo span{color:var(--egv-orange)}
+.toolbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--egv-line);box-shadow:0 2px 10px rgba(27,42,74,.08)}
+.toolbar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.marca svg{width:44px;height:44px;flex:0 0 44px}
+.marca-txt{font-weight:800;font-size:.78rem;letter-spacing:.06em;line-height:1.2}
+.marca-txt small{display:block;font-weight:600;color:var(--egv-blue);letter-spacing:.02em;font-size:.72rem}
+.btn{appearance:none;border:2px solid transparent;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;line-height:1.2;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(27,42,74,.15)}
+.btn:focus-visible{outline:3px solid var(--egv-orange);outline-offset:2px}
+.btn svg{width:18px;height:18px}
+.btn-navy{background:var(--egv-navy);color:#fff}
+.btn-blue{background:var(--egv-blue);color:#fff}
+.btn-orange{background:var(--egv-orange);color:var(--egv-navy)}
+.btn-ghost{background:#fff;color:var(--egv-navy);border-color:var(--egv-line)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none;pointer-events:none}
+.progreso{height:8px;background:#E5E7EB}
+.progreso-barra{height:100%;width:0;background:var(--egv-orange);transition:width .4s}
+.progreso-txt{font-size:.75rem;font-weight:700;padding:3px 16px;text-align:right;background:#fff}
+main{padding:20px 0 10px}
+.hero{background:linear-gradient(135deg,#1B2A4A,#24365e);color:#fff;border-radius:var(--radius);padding:24px;margin-bottom:20px;border-bottom:8px solid var(--egv-orange)}
+.hero small{letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;opacity:.9}
+.hero h1{font-size:1.7rem;margin:6px 0 8px}
+.hero p{margin:0;opacity:.95}
+.estaciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.estaciones a{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:700}
+.estaciones a.hecha{background:var(--egv-orange);color:var(--egv-navy);border-color:var(--egv-orange)}
+.card{background:#fff;border-radius:var(--radius);box-shadow:0 1px 3px rgba(27,42,74,.08);padding:22px;margin-bottom:20px;border:1px solid var(--egv-line);scroll-margin-top:110px}
+.sec-titulo{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sec-num{background:var(--egv-navy);color:#fff;border-radius:10px;padding:4px 10px;font-weight:800;font-size:.8rem;letter-spacing:.05em}
+.sec-titulo h2{margin:0;font-size:1.3rem}
+.tipo{margin-left:auto;font-size:.75rem;font-weight:800;color:var(--egv-blue);background:var(--egv-soft-blue);border-radius:999px;padding:3px 10px}
+.nota{background:var(--egv-soft-blue);border-left:5px solid var(--egv-blue);border-radius:10px;padding:12px 14px;margin:12px 0}
+.nota-naranja{background:var(--egv-soft-orange);border-left-color:var(--egv-orange)}
+.marcar{display:flex;justify-content:flex-end;margin-top:12px}
+.marcar label{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.88rem;background:var(--egv-gray);border:2px solid var(--egv-line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.marcar input{accent-color:var(--egv-orange);width:18px;height:18px}
+
+/* Infografía */
+.info svg{width:100%;height:auto;display:block}
+
+/* Mapa conceptual desplegable */
+.cmap-barra{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.arbol,.arbol ul{list-style:none;margin:0;padding:0}
+.arbol ul{margin-left:22px;padding-left:16px;border-left:3px dashed var(--egv-line)}
+.arbol li{margin:8px 0;position:relative}
+.arbol ul>li::before{content:"";position:absolute;left:-16px;top:20px;width:14px;border-top:3px dashed var(--egv-line)}
+.cn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--egv-blue);background:#fff;color:var(--egv-navy);border-radius:12px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer;text-align:left;max-width:100%}
+.cn[aria-expanded]::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--egv-orange);color:var(--egv-navy);font-weight:900;flex:0 0 22px}
+.cn[aria-expanded="true"]::before{content:"−"}
+.cn.raiz{background:var(--egv-navy);color:#fff;border-color:var(--egv-navy);font-size:1.1rem}
+.cn.hoja{border-style:dashed;font-weight:500;cursor:default;background:var(--egv-gray);border-color:var(--egv-line)}
+.cn:focus-visible{outline:3px solid var(--egv-orange)}
+.cn-conector{font-size:.78rem;color:var(--egv-blue);font-weight:700;font-style:italic;display:block;margin:2px 0 0 4px}
+.arbol li>ul[hidden]{display:none}
+
+/* Video */
+.video{position:relative;width:100%;aspect-ratio:16/9;background:#0f172a;border-radius:12px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+.obs label{font-weight:700;font-size:.9rem;display:block;margin:8px 0 4px}
+textarea{width:100%;min-height:76px;resize:none;overflow:hidden;padding:10px 12px;border:2px solid var(--egv-line);border-radius:10px;font:inherit;color:var(--egv-navy);line-height:1.5}
+textarea:focus{outline:none;border-color:var(--egv-blue);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+
+/* Presentación */
+.deck{border:2px solid var(--egv-navy);border-radius:var(--radius);overflow:hidden;background:#fff}
+.slide{display:none;min-height:300px;padding:28px;position:relative}
+.slide.activa{display:block;animation:aparece .35s ease}
+@keyframes aparece{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.slide h3{font-size:1.5rem;color:var(--egv-navy)}
+.slide .grande{font-size:3rem;line-height:1}
+.slide.portada{background:var(--egv-navy);color:#fff}
+.slide.portada h3{color:#fff;font-size:1.8rem}
+.slide.portada b{color:var(--egv-orange)}
+.deck-barra{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--egv-gray);padding:10px 14px;border-top:1px solid var(--egv-line)}
+.puntos{display:flex;gap:6px}
+.puntos span{width:10px;height:10px;border-radius:50%;background:var(--egv-line)}
+.puntos span.on{background:var(--egv-orange)}
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dos-col div{background:var(--egv-gray);border-radius:12px;padding:12px}
+
+/* Escena del mercado */
+.escena-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
+.escena svg{width:100%;height:auto;display:block;border-radius:12px;border:2px solid var(--egv-line)}
+.hot{cursor:pointer}
+.hot circle.pulso{fill:var(--egv-orange);stroke:#fff;stroke-width:3}
+.hot text{fill:var(--egv-navy);font-weight:900;font-size:18px;pointer-events:none}
+.hot.ok circle.pulso{fill:var(--egv-blue)}
+.hot.ok text{fill:#fff}
+.hot.sel circle.pulso{stroke:var(--egv-navy);stroke-width:5}
+.hot:focus{outline:none}
+.hot:focus-visible circle.pulso{stroke:var(--egv-navy);stroke-width:6}
+.panel{background:var(--egv-gray);border-radius:var(--radius);padding:16px;border:2px dashed var(--egv-line);min-height:240px}
+.opc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.opc button{border:2px solid var(--egv-line);background:#fff;border-radius:10px;padding:8px;font:inherit;font-weight:700;color:var(--egv-navy);cursor:pointer}
+.opc button:hover{border-color:var(--egv-blue)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.92rem}
+.fb.ok{background:var(--egv-soft-blue);border-left:5px solid var(--egv-blue)}
+.fb.mal{background:#FEF2F2;border-left:5px solid var(--egv-red)}
+.puntaje{font-weight:800;background:var(--egv-soft-orange);border:2px solid var(--egv-orange);border-radius:10px;padding:8px 14px;display:inline-block}
+
+.pie-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+footer{background:var(--egv-navy);color:#fff;padding:18px 0;font-size:.82rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.toast-zona{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(560px,calc(100% - 24px));pointer-events:none}
+.toast{background:var(--egv-navy);color:#fff;border-left:6px solid var(--egv-orange);border-radius:12px;padding:12px 16px;box-shadow:0 10px 26px rgba(0,0,0,.25);font-size:.92rem}
+body.pseudo-fs .toolbar{position:fixed;left:0;right:0}
+body.pseudo-fs main{padding-top:110px}
+body.pseudo-fs .wrap{max-width:1280px}
+@media (max-width:820px){.video-grid,.escena-wrap,.dos-col{grid-template-columns:1fr}}
+@media (max-width:520px){.hero h1{font-size:1.35rem}.card{padding:16px}.marca-txt small{display:none}.btn{padding:8px 10px;font-size:.82rem}.slide{padding:18px}.opc{grid-template-columns:1fr}}
+@media print{
+  .toolbar,.progreso,.progreso-txt,.pie-nav,.toast-zona,.cmap-barra,.deck-barra,.marcar,.video,.cintillo{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;break-inside:avoid}
+  .slide{display:block!important;min-height:0;border-bottom:1px solid #ccc}
+  .arbol ul[hidden]{display:block!important}
+  .hero{background:#fff;color:var(--egv-navy);border:2px solid var(--egv-navy)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="egv-iso" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1B2A4A"/><circle cx="32" cy="32" r="25" fill="none" stroke="#2563EB" stroke-width="3.5"/><path d="M32 9 A23 23 0 0 1 55 32" fill="none" stroke="#F57C00" stroke-width="4" stroke-linecap="round"/><text x="32" y="38.5" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Arial,sans-serif" font-weight="800" font-size="17" fill="#FFFFFF">EGV</text></symbol>
+</defs></svg>
+
+<div class="cintillo">COLEGIO EDUCA GUATE VIRTUAL <span>•</span> NIVEL DIVERSIFICADO (BACHILLERATO)</div>
+<header class="toolbar">
+  <div class="wrap">
+    <div class="marca"><svg role="img" aria-label="Isotipo EGV"><use href="#egv-iso"/></svg><div class="marca-txt">COLEGIO EDUCA GUATE VIRTUAL<small>② Laboratorio Visual · S01 · Ciencias Sociales y Formación Ciudadana</small></div></div>
+    <button class="btn btn-ghost" id="btnFS" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="btnFSTxt">Modo Pantalla Completa</span></button>
+  </div>
+  <div class="progreso" role="progressbar" aria-label="Estaciones completadas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progreso"><div class="progreso-barra" id="progresoBarra"></div></div>
+  <div class="progreso-txt" id="progresoTxt">Estaciones completadas: 0 de 5</div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <small>Unidad I · Semana 1 · Indicador 1.1</small>
+    <h1>Laboratorio Visual: las Ciencias Sociales en imágenes</h1>
+    <p>Recorre las cinco estaciones: una infografía, un mapa conceptual, videos, una presentación y una escena para explorar. Marca cada estación como completada al terminarla.</p>
+    <nav class="estaciones" aria-label="Estaciones" id="navEst">
+      <a href="#e1">1 · Infografía</a><a href="#e2">2 · Mapa conceptual</a><a href="#e3">3 · Videos</a><a href="#e4">4 · Presentación</a><a href="#e5">5 · Lente disciplinaria</a>
+    </nav>
+  </section>
+
+  <!-- Estación 1: Infografía -->
+  <section class="card teoria" id="e1">
+    <div class="sec-titulo"><span class="sec-num">ESTACIÓN 1</span><h2>Infografía: las Ciencias Sociales de un vistazo</h2><span class="tipo">🖼️ Infografía</span></div>
+    <div class="info">
+      <svg viewBox="0 0 960 700" role="img" aria-labelledby="infoT infoD">
+        <title id="infoT">Infografía: las Ciencias Sociales de un vistazo</title>
+        <desc id="infoD">Definición de las Ciencias Sociales, seis disciplinas con su pregunta clave y los pasos para investigar.</desc>
+        <rect width="960" height="700" rx="18" fill="#F3F4F6"/>
+        <rect x="0" y="0" width="960" height="120" rx="18" fill="#1B2A4A"/>
+        <rect x="0" y="112" width="960" height="8" fill="#F57C00"/>
+        <text x="40" y="58" fill="#fff" font-size="32" font-weight="800" font-family="system-ui,Arial,sans-serif">Las Ciencias Sociales de un vistazo</text>
+        <text x="40" y="92" fill="#F57C00" font-size="18" font-weight="700" font-family="system-ui,Arial,sans-serif">Estudian a los seres humanos en sociedad: relaciones, instituciones, cultura, poder y territorio</text>
+        <g font-family="system-ui,Arial,sans-serif">
+          <g transform="translate(40,150)"><rect width="280" height="150" rx="16" fill="#fff" stroke="#2563EB" stroke-width="3"/><text x="20" y="44" font-size="30">📜</text><text x="64" y="44" font-size="22" font-weight="800" fill="#1B2A4A">Historia</text><text x="20" y="80" font-size="15" fill="#1B2A4A">Cambio y continuidad en el tiempo</text><text x="20" y="118" font-size="16" font-weight="700" fill="#2563EB">¿Cómo y por qué cambió?</text></g>
+          <g transform="translate(340,150)"><rect width="280" height="150" rx="16" fill="#fff" stroke="#2563EB" stroke-width="3"/><text x="20" y="44" font-size="30">👥</text><text x="64" y="44" font-size="22" font-weight="800" fill="#1B2A4A">Sociología</text><text x="20" y="80" font-size="15" fill="#1B2A4A">Grupos, instituciones, desigualdad</text><text x="20" y="118" font-size="16" font-weight="700" fill="#2563EB">¿Cómo se organiza la sociedad?</text></g>
+          <g transform="translate(640,150)"><rect width="280" height="150" rx="16" fill="#fff" stroke="#2563EB" stroke-width="3"/><text x="20" y="44" font-size="30">🧶</text><text x="64" y="44" font-size="22" font-weight="800" fill="#1B2A4A">Antropología</text><text x="20" y="80" font-size="15" fill="#1B2A4A">Cultura, idiomas, formas de vida</text><text x="20" y="118" font-size="16" font-weight="700" fill="#2563EB">¿Qué significa para quien lo vive?</text></g>
+          <g transform="translate(40,320)"><rect width="280" height="150" rx="16" fill="#fff" stroke="#F57C00" stroke-width="3"/><text x="20" y="44" font-size="30">💹</text><text x="64" y="44" font-size="22" font-weight="800" fill="#1B2A4A">Economía</text><text x="20" y="80" font-size="15" fill="#1B2A4A">Producción y reparto de recursos</text><text x="20" y="118" font-size="16" font-weight="700" fill="#2563EB">¿Quién produce y quién gana?</text></g>
+          <g transform="translate(340,320)"><rect width="280" height="150" rx="16" fill="#fff" stroke="#F57C00" stroke-width="3"/><text x="20" y="44" font-size="30">🏛️</text><text x="64" y="44" font-size="22" font-weight="800" fill="#1B2A4A">Ciencia política</text><text x="20" y="80" font-size="15" fill="#1B2A4A">Poder, Estado y participación</text><text x="20" y="118" font-size="16" font-weight="700" fill="#2563EB">¿Quién decide y cómo?</text></g>
+          <g transform="translate(640,320)"><rect width="280" height="150" rx="16" fill="#fff" stroke="#F57C00" stroke-width="3"/><text x="20" y="44" font-size="30">🗺️</text><text x="64" y="44" font-size="22" font-weight="800" fill="#1B2A4A">Geografía</text><text x="20" y="80" font-size="15" fill="#1B2A4A">Sociedad, espacio y territorio</text><text x="20" y="118" font-size="16" font-weight="700" fill="#2563EB">¿Dónde ocurre y por qué allí?</text></g>
+          <text x="40" y="520" font-size="20" font-weight="800" fill="#1B2A4A">¿Cómo investiga un científico social?</text>
+          <g font-size="15" font-weight="700">
+            <g transform="translate(40,540)"><rect width="200" height="110" rx="14" fill="#1B2A4A"/><circle cx="30" cy="30" r="18" fill="#F57C00"/><text x="30" y="36" text-anchor="middle" fill="#1B2A4A" font-weight="900">1</text><text x="58" y="36" fill="#fff">Observa y</text><text x="20" y="72" fill="#fff">se pregunta</text></g>
+            <path d="M246 595 l18 0" stroke="#F57C00" stroke-width="5"/><path d="M262 587 l10 8 -10 8z" fill="#F57C00"/>
+            <g transform="translate(280,540)"><rect width="200" height="110" rx="14" fill="#1B2A4A"/><circle cx="30" cy="30" r="18" fill="#F57C00"/><text x="30" y="36" text-anchor="middle" fill="#1B2A4A" font-weight="900">2</text><text x="58" y="36" fill="#fff">Plantea una</text><text x="20" y="72" fill="#fff">hipótesis</text></g>
+            <path d="M486 595 l18 0" stroke="#F57C00" stroke-width="5"/><path d="M502 587 l10 8 -10 8z" fill="#F57C00"/>
+            <g transform="translate(520,540)"><rect width="200" height="110" rx="14" fill="#1B2A4A"/><circle cx="30" cy="30" r="18" fill="#F57C00"/><text x="30" y="36" text-anchor="middle" fill="#1B2A4A" font-weight="900">3</text><text x="58" y="36" fill="#fff">Reúne evidencia:</text><text x="20" y="72" fill="#fff">fuentes, datos INE,</text><text x="20" y="94" fill="#fff">entrevistas</text></g>
+            <path d="M726 595 l18 0" stroke="#F57C00" stroke-width="5"/><path d="M742 587 l10 8 -10 8z" fill="#F57C00"/>
+            <g transform="translate(760,540)"><rect width="160" height="110" rx="14" fill="#2563EB"/><circle cx="30" cy="30" r="18" fill="#F57C00"/><text x="30" y="36" text-anchor="middle" fill="#1B2A4A" font-weight="900">4</text><text x="58" y="36" fill="#fff">Analiza y</text><text x="20" y="72" fill="#fff">comunica</text></g>
+          </g>
+          <text x="40" y="684" font-size="13" fill="#1B2A4A">Colegio EducaGuate Virtual · Ciencias Sociales y Formación Ciudadana · Cuarto Bachillerato</text>
+        </g>
+      </svg>
+    </div>
+    <div class="nota nota-naranja"><b>Para observar:</b> las tarjetas azules miran sobre todo a la sociedad y la cultura; las naranjas, a los recursos, el poder y el territorio. ¿En cuál ubicarías un estudio sobre el precio del maíz? ¿Y uno sobre la fiesta patronal?</div>
+    <div class="marcar"><label><input type="checkbox" data-estacion="1"> Estación completada</label></div>
+  </section>
+
+  <!-- Estación 2: Mapa conceptual -->
+  <section class="card teoria" id="e2">
+    <div class="sec-titulo"><span class="sec-num">ESTACIÓN 2</span><h2>Mapa conceptual desplegable</h2><span class="tipo">🧠 Mapa conceptual</span></div>
+    <p>Abre cada nodo con el botón <b>+</b> para descubrir cómo se relacionan los conceptos. Lee también los conectores en azul: explican la relación.</p>
+    <div class="cmap-barra"><button class="btn btn-blue" type="button" id="cmExpandir">Expandir todo</button><button class="btn btn-ghost" type="button" id="cmContraer">Contraer todo</button><span id="cmCont" style="align-self:center;font-weight:700;font-size:.85rem;color:var(--egv-blue)"></span></div>
+    <ul class="arbol" id="arbol"></ul>
+    <div class="marcar"><label><input type="checkbox" data-estacion="2"> Estación completada</label></div>
+  </section>
+
+  <!-- Estación 3: Videos -->
+  <section class="card" id="e3">
+    <div class="sec-titulo"><span class="sec-num">ESTACIÓN 3</span><h2>Videos y guía de observación</h2><span class="tipo">🎬 Video</span></div>
+    <div class="video-grid">
+      <div>
+        <div class="video" id="v1" data-id="YHbfW3X4ooc" data-titulo="Ciencias sociales y sus ramas"></div>
+        <p style="font-size:.85rem;margin-top:6px"><b>Video principal:</b> «Ciencias sociales y sus ramas», canal Soy docente, maestro y profesor. YouTube.</p>
+      </div>
+      <div class="obs">
+        <h3 style="font-size:1.05rem">Guía de observación</h3>
+        <p style="font-size:.9rem">Mientras ves el video, toma notas breves. No se califican, pero te servirán para el Reto y el foro.</p>
+        <label for="o1">1. Una definición de Ciencias Sociales que escuchaste</label><textarea id="o1" data-obs="o1"></textarea>
+        <label for="o2">2. Dos ramas mencionadas y lo que estudia cada una</label><textarea id="o2" data-obs="o2"></textarea>
+        <label for="o3">3. ¿Qué agregarías desde la realidad guatemalteca?</label><textarea id="o3" data-obs="o3"></textarea>
+      </div>
+    </div>
+    <h3 style="margin-top:22px;font-size:1.1rem">Video complementario: el caso de la migración</h3>
+    <div class="video-grid">
+      <div>
+        <div class="video" id="v2" data-id="jnMCO3YDf9A" data-titulo="El rostro humano de las migraciones y las remesas, parte 1"></div>
+        <p style="font-size:.85rem;margin-top:6px"><b>Documental:</b> «El rostro humano de las migraciones y las remesas», parte 1, Meridiano 89. Canal OIM Américas, ONU Migración. YouTube.</p>
+      </div>
+      <div class="nota" style="margin-top:0">
+        <b>Míralo con lentes de científico social.</b> Mientras lo ves, identifica una escena o idea que interesaría a la economía, otra a la sociología y otra a la geografía.
+        <p style="margin:8px 0 0;font-size:.88rem">Es un documental de hace varios años: sus cifras pueden no ser las actuales. Compara con el dato del Banco de Guatemala que leíste en la Guía.</p>
+      </div>
+    </div>
+    <div class="marcar"><label><input type="checkbox" data-estacion="3"> Estación completada</label></div>
+  </section>
+
+  <!-- Estación 4: Presentación -->
+  <section class="card teoria" id="e4">
+    <div class="sec-titulo"><span class="sec-num">ESTACIÓN 4</span><h2>Presentación: un problema, seis lentes</h2><span class="tipo">📊 Presentación</span></div>
+    <div class="deck" id="deck" tabindex="0" aria-roledescription="presentación" aria-label="Presentación: un problema, seis lentes. Usa las flechas para avanzar.">
+      <div class="slide portada activa"><div class="grande">🔍</div><h3>Un problema, seis lentes</h3><p>¿Por qué un mismo hecho social necesita varias disciplinas para entenderse?</p><p><b>Caso:</b> la desnutrición crónica infantil en Guatemala.</p></div>
+      <div class="slide"><div class="grande">📜</div><h3>Lente de la historia</h3><p>La desnutrición no apareció de un día para otro. La historia pregunta cómo se distribuyó la tierra, cómo cambió la producción de alimentos y qué decisiones del pasado explican la situación actual.</p><p><b>Fuentes:</b> archivos, leyes de otras épocas, estudios históricos.</p></div>
+      <div class="slide"><div class="grande">💹</div><h3>Lente de la economía</h3><p>¿Cuánto cuesta alimentar a una familia y cuánto gana? La economía compara el costo de la canasta básica con los ingresos de los hogares y analiza el empleo.</p><p><b>Fuentes:</b> encuestas de condiciones de vida del INE, estadísticas de precios.</p></div>
+      <div class="slide"><div class="grande">🧶</div><h3>Lentes de la antropología y la sociología</h3><div class="dos-col"><div><b>Antropología:</b> ¿qué alimentos se valoran, cómo se prepara la comida y quién decide en el hogar?</div><div><b>Sociología:</b> ¿cómo influyen la escolaridad, el acceso a servicios de salud y la desigualdad?</div></div></div>
+      <div class="slide"><div class="grande">🏛️🗺️</div><h3>Lentes de la ciencia política y la geografía</h3><div class="dos-col"><div><b>Ciencia política:</b> ¿qué políticas públicas existen, quién las ejecuta y cómo se fiscalizan?</div><div><b>Geografía:</b> ¿en qué municipios se concentra el problema y qué relación tiene con el clima, el agua y las vías de acceso?</div></div></div>
+      <div class="slide portada"><div class="grande">🤝</div><h3>Conclusión: la mirada interdisciplinaria</h3><p>Cada lente ilumina una parte. <b>Juntas</b>, permiten diseñar soluciones más completas. Esa es la razón de ser de las Ciencias Sociales.</p><p>Pregunta para ti: ¿qué problema de tu comunidad necesitaría varias lentes?</p></div>
+      <div class="deck-barra"><button class="btn btn-ghost" type="button" id="dPrev">← Anterior</button><div class="puntos" id="dPuntos"></div><span id="dNum" style="font-weight:700;font-size:.85rem"></span><button class="btn btn-navy" type="button" id="dNext">Siguiente →</button></div>
+    </div>
+    <div class="marcar"><label><input type="checkbox" data-estacion="4"> Estación completada</label></div>
+  </section>
+
+  <!-- Estación 5: Lente disciplinaria -->
+  <section class="card" id="e5">
+    <div class="sec-titulo"><span class="sec-num">ESTACIÓN 5</span><h2>Lente disciplinaria: el mercado municipal</h2><span class="tipo">🧩 Escena interactiva</span></div>
+    <p>En un mercado municipal caben todas las Ciencias Sociales. Toca cada punto naranja, lee la pista y elige la disciplina que estudiaría ese elemento.</p>
+    <div class="escena-wrap">
+      <div class="escena" id="escena"></div>
+      <div class="panel" id="escPanel" aria-live="polite"><h3 style="font-size:1.05rem">Elige un punto de la escena</h3><p>Hay seis elementos escondidos. Cuando los resuelvas todos, la estación se marcará como completada.</p></div>
+    </div>
+    <p style="margin-top:12px"><span class="puntaje" id="escPuntaje">Resueltos: 0 de 6</span> <button class="btn btn-ghost" type="button" id="escReiniciar">Reintentar escena</button></p>
+    <div class="marcar"><label><input type="checkbox" data-estacion="5"> Estación completada</label></div>
+  </section>
+
+  <nav class="pie-nav" aria-label="Navegación entre lecciones">
+    <a class="btn btn-ghost" href="#" aria-disabled="true" tabindex="-1" id="btnAnterior">← Lección Anterior</a>
+    <a class="btn btn-navy" href="../laboratorio-02/index.html">Siguiente Lección →</a>
+  </nav>
+</main>
+<footer><div class="wrap"><div style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" aria-hidden="true"><use href="#egv-iso"/></svg><b>COLEGIO EDUCA GUATE VIRTUAL</b></div><div>Ciencias Sociales y Formación Ciudadana · Cuarto Bachillerato · Laboratorio Visual 01</div></div></footer>
+<div class="toast-zona" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var CLAVE = 'egv_4bach_sociales_laboratorio_01';
+var MSG = 'En Colegio EducaGuate Virtual valoramos tu pensamiento original. Redacta tus respuestas con tus propias palabras.';
+function $(s,c){return (c||document).querySelector(s);}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
+var S = {estaciones:{}, obs:{}, escena:{}};
+try{ var raw = localStorage.getItem(CLAVE); if(raw){ var o = JSON.parse(raw); if(o){ S.estaciones = o.estaciones||{}; S.obs = o.obs||{}; S.escena = o.escena||{}; } } }catch(e){}
+function guardar(){ try{ localStorage.setItem(CLAVE, JSON.stringify(S)); }catch(e){} }
+var ult = '', ultT = 0;
+function toast(t){ var n = Date.now(); if(t === ult && n - ultT < 1800) return; ult = t; ultT = n; var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; $('#toasts').appendChild(d); setTimeout(function(){ d.remove(); }, 4200); }
+
+/* ---- Progreso por estaciones ---- */
+function progreso(){
+  var n = 0; for(var i=1;i<=5;i++) if(S.estaciones[i]) n++;
+  $('#progresoBarra').style.width = (n*20) + '%';
+  $('#progreso').setAttribute('aria-valuenow', n*20);
+  $('#progresoTxt').textContent = 'Estaciones completadas: ' + n + ' de 5 · ' + (n*20) + ' %';
+  $$('#navEst a').forEach(function(a,i){ a.classList.toggle('hecha', !!S.estaciones[i+1]); });
+}
+$$('[data-estacion]').forEach(function(c){
+  var k = c.getAttribute('data-estacion'); c.checked = !!S.estaciones[k];
+  c.addEventListener('change', function(){ S.estaciones[k] = c.checked; guardar(); progreso(); });
+});
+function marcarEstacion(k){ S.estaciones[k] = true; var c = $('[data-estacion="'+k+'"]'); if(c) c.checked = true; guardar(); progreso(); }
+
+/* ---- Mapa conceptual desplegable ---- */
+var ARBOL = {t:'Ciencias Sociales', h:[
+  {c:'estudian', t:'Objeto de estudio', h:[{t:'Los seres humanos en sociedad'},{t:'Relaciones e instituciones sociales'},{t:'Cultura, poder, economía y territorio'}]},
+  {c:'se caracterizan por', t:'Características', h:[{t:'Historicidad'},{t:'Multicausalidad'},{t:'Explicaciones probabilísticas'},{t:'Rigor metodológico y ética'}]},
+  {c:'se dividen en', t:'Disciplinas', h:[{c:'el tiempo', t:'Historia'},{c:'la estructura social', t:'Sociología'},{c:'la cultura', t:'Antropología'},{c:'los recursos', t:'Economía'},{c:'el poder', t:'Ciencia política'},{c:'el espacio', t:'Geografía'}]},
+  {c:'investigan con', t:'Paradigmas', h:[{c:'mide', t:'Cuantitativo: encuestas y estadísticas'},{c:'comprende', t:'Cualitativo: entrevistas y observación'},{c:'integra', t:'Mixto: combina ambos'}]},
+  {c:'se apoyan en', t:'Fuentes', h:[{t:'Primarias: documentos y testimonios de la época'},{t:'Secundarias: estudios e interpretaciones'},{t:'Estadísticas oficiales: INE, Banguat'}]},
+  {c:'se aplican en', t:'Campo de acción', h:[{t:'Planificación y políticas públicas'},{t:'Archivos, museos y universidades'},{t:'Municipalidades y organizaciones sociales'}]}
+]};
+var totalNodos = 0;
+function nodoHTML(n, raiz){
+  var tiene = n.h && n.h.length;
+  var h = '<li>' + (n.c ? '<span class="cn-conector">' + esc(n.c) + '</span>' : '');
+  if(tiene){ totalNodos++; h += '<button type="button" class="cn' + (raiz?' raiz':'') + '" aria-expanded="' + (raiz?'true':'false') + '">' + esc(n.t) + '</button><ul' + (raiz?'':' hidden') + '>' + n.h.map(function(x){return nodoHTML(x,false);}).join('') + '</ul>'; }
+  else h += '<span class="cn hoja">' + esc(n.t) + '</span>';
+  return h + '</li>';
+}
+$('#arbol').innerHTML = nodoHTML(ARBOL, true);
+var abiertos = {};
+function contarCM(){
+  var botones = $$('#arbol button.cn');
+  botones.forEach(function(b,i){ if(b.getAttribute('aria-expanded') === 'true') abiertos[i] = true; });
+  var n = Object.keys(abiertos).length;
+  $('#cmCont').textContent = 'Nodos abiertos: ' + n + ' de ' + botones.length;
+  if(n === botones.length && !S.estaciones[2]){ marcarEstacion(2); toast('¡Exploraste todo el mapa conceptual! Estación 2 completada.'); }
+}
+$$('#arbol button.cn').forEach(function(b){
+  b.addEventListener('click', function(){ var on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); b.nextElementSibling.hidden = !on; contarCM(); });
+});
+$('#cmExpandir').addEventListener('click', function(){ $$('#arbol button.cn').forEach(function(b){ b.setAttribute('aria-expanded','true'); b.nextElementSibling.hidden = false; }); contarCM(); });
+$('#cmContraer').addEventListener('click', function(){ $$('#arbol button.cn').forEach(function(b,i){ if(i>0){ b.setAttribute('aria-expanded','false'); b.nextElementSibling.hidden = true; } }); contarCM(); });
+contarCM();
+
+/* ---- Videos (carga diferida) ---- */
+$$('.video').forEach(function(v){
+  var id = v.getAttribute('data-id'), t = v.getAttribute('data-titulo');
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn btn-orange';
+  b.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)';
+  b.innerHTML = '▶ Reproducir: ' + esc(t);
+  b.addEventListener('click', function(){
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    f.title = t; f.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    v.innerHTML = ''; v.appendChild(f);
+  });
+  v.appendChild(b);
+});
+function ajustar(t){ t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight + 4, 76) + 'px'; }
+$$('[data-obs]').forEach(function(t){
+  var k = t.getAttribute('data-obs'); t.value = S.obs[k] || ''; ajustar(t);
+  t.addEventListener('input', function(){ S.obs[k] = t.value; ajustar(t); guardar(); });
+});
+
+/* ---- Presentación ---- */
+var slides = $$('#deck .slide'), actual = 0;
+$('#dPuntos').innerHTML = slides.map(function(){return '<span></span>';}).join('');
+function ir(i){
+  actual = Math.max(0, Math.min(slides.length-1, i));
+  slides.forEach(function(s,j){ s.classList.toggle('activa', j === actual); });
+  $$('#dPuntos span').forEach(function(p,j){ p.classList.toggle('on', j <= actual); });
+  $('#dNum').textContent = (actual+1) + ' / ' + slides.length;
+  $('#dPrev').disabled = actual === 0;
+  $('#dNext').textContent = actual === slides.length-1 ? 'Terminar ✔' : 'Siguiente →';
+}
+$('#dPrev').addEventListener('click', function(){ ir(actual-1); });
+$('#dNext').addEventListener('click', function(){
+  if(actual === slides.length-1){ if(!S.estaciones[4]){ marcarEstacion(4); toast('Presentación terminada. Estación 4 completada.'); } return; }
+  ir(actual+1);
+});
+$('#deck').addEventListener('keydown', function(e){ if(e.key === 'ArrowRight'){ e.preventDefault(); $('#dNext').click(); } if(e.key === 'ArrowLeft'){ e.preventDefault(); ir(actual-1); } });
+ir(0);
+
+/* ---- Escena: lente disciplinaria ---- */
+var DISC = ['Historia','Sociología','Antropología','Economía','Ciencia política','Geografía'];
+var HOT = [
+  {x:130, y:120, n:'Placa en la entrada', p:'Una placa recuerda que el mercado se fundó hace más de un siglo y que fue reconstruido después del terremoto de 1976.', k:'Historia', e:'Reconstruir el origen del mercado y sus cambios a lo largo del tiempo, con fuentes como placas, actas y periódicos, es tarea de la historia.'},
+  {x:420, y:282, n:'Pizarra de precios', p:'La pizarra muestra que la libra de frijol subió de precio en los últimos meses.', k:'Economía', e:'Precios, oferta, demanda y poder adquisitivo son objeto de la economía.'},
+  {x:700, y:150, n:'Güipiles en un puesto', p:'Una vendedora explica que cada diseño del güipil identifica a un municipio y guarda significados heredados.', k:'Antropología', e:'Comprender el significado cultural de una prenda desde quienes la elaboran y usan es propio de la antropología.'},
+  {x:250, y:330, n:'Aviso del comité de vendedores', p:'El comité de vendedores convoca a una asamblea para organizar turnos de limpieza y apoyo mutuo.', k:'Sociología', e:'Las formas de organización, cooperación y normas de un grupo social son objeto de la sociología.'},
+  {x:865, y:252, n:'Cartel municipal', p:'Un cartel de la municipalidad invita a la consulta pública sobre el presupuesto para remodelar el mercado.', k:'Ciencia política', e:'La participación ciudadana en decisiones públicas y la relación con el gobierno local corresponden a la ciencia política.'},
+  {x:648, y:50, n:'Mapa de rutas de buses', p:'Un mapa muestra de qué aldeas llegan los productores y cuánto tiempo tardan en llegar.', k:'Geografía', e:'Relacionar lugares, distancias, rutas y territorio es tarea de la geografía.'}
+];
+function dibujarEscena(){
+  var s = '<svg viewBox="0 0 960 420" role="group" aria-label="Escena de un mercado municipal con seis puntos para explorar">'+
+    '<rect width="960" height="420" fill="#E8EFFD"/><rect y="300" width="960" height="120" fill="#D7DCE5"/>'+
+    '<rect x="60" y="80" width="840" height="40" fill="#1B2A4A"/><text x="480" y="108" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" font-family="system-ui,Arial">MERCADO MUNICIPAL</text>'+
+    '<polygon points="60,80 480,20 900,80" fill="#F57C00"/>'+
+    '<rect x="100" y="140" width="60" height="40" rx="6" fill="#9CA3AF"/>'+
+    '<rect x="320" y="180" width="200" height="120" rx="10" fill="#fff" stroke="#1B2A4A" stroke-width="3"/><rect x="340" y="200" width="160" height="60" fill="#1B2A4A"/><text x="420" y="225" text-anchor="middle" fill="#fff" font-size="14" font-family="system-ui,Arial">Frijol  Q 7.00</text><text x="420" y="248" text-anchor="middle" fill="#F57C00" font-size="14" font-family="system-ui,Arial">Maíz  Q 2.50</text>'+
+    '<rect x="620" y="130" width="160" height="170" rx="10" fill="#fff" stroke="#1B2A4A" stroke-width="3"/>'+
+    '<g><rect x="640" y="150" width="50" height="70" fill="#2563EB"/><rect x="640" y="170" width="50" height="8" fill="#F57C00"/><rect x="640" y="190" width="50" height="8" fill="#F57C00"/><rect x="710" y="150" width="50" height="70" fill="#F57C00"/><rect x="710" y="170" width="50" height="8" fill="#1B2A4A"/><rect x="710" y="190" width="50" height="8" fill="#1B2A4A"/></g>'+
+    '<rect x="200" y="300" width="110" height="80" rx="6" fill="#fff" stroke="#1B2A4A" stroke-width="3"/><line x1="215" y1="325" x2="295" y2="325" stroke="#9CA3AF" stroke-width="4"/><line x1="215" y1="345" x2="280" y2="345" stroke="#9CA3AF" stroke-width="4"/>'+
+    '<rect x="810" y="230" width="110" height="120" rx="6" fill="#2563EB"/><text x="865" y="290" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="system-ui,Arial">CONSULTA</text>'+
+    '<rect x="500" y="30" width="120" height="40" rx="6" fill="#fff" stroke="#1B2A4A" stroke-width="2"/><path d="M510 60 Q540 35 560 52 T610 40" stroke="#2563EB" stroke-width="3" fill="none"/>'+
+    '<rect x="40" y="320" width="120" height="60" rx="8" fill="#F57C00" opacity=".8"/><circle cx="70" cy="385" r="14" fill="#1B2A4A"/><circle cx="135" cy="385" r="14" fill="#1B2A4A"/>';
+  HOT.forEach(function(h,i){
+    s += '<g class="hot' + (S.escena[i] ? ' ok' : '') + '" tabindex="0" role="button" data-i="'+i+'" aria-label="Elemento '+(i+1)+': '+esc(h.n)+'"><circle class="pulso" cx="'+h.x+'" cy="'+h.y+'" r="22"/><text x="'+h.x+'" y="'+(h.y+6)+'" text-anchor="middle">'+(S.escena[i] ? '✔' : (i+1))+'</text></g>';
+  });
+  $('#escena').innerHTML = s + '</svg>';
+  $$('.hot').forEach(function(g){
+    var abrir = function(){ abrirHot(+g.getAttribute('data-i')); };
+    g.addEventListener('click', abrir);
+    g.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); abrir(); } });
+  });
+  var n = Object.keys(S.escena).length;
+  $('#escPuntaje').textContent = 'Resueltos: ' + n + ' de ' + HOT.length;
+}
+function abrirHot(i){
+  var h = HOT[i];
+  $$('.hot').forEach(function(g){ g.classList.toggle('sel', +g.getAttribute('data-i') === i); });
+  var p = $('#escPanel');
+  p.innerHTML = '<h3 style="font-size:1.05rem">'+(i+1)+'. '+esc(h.n)+'</h3><p>'+esc(h.p)+'</p><b>¿Qué disciplina lo estudiaría?</b><div class="opc">' + DISC.map(function(d){ return '<button type="button" data-d="'+esc(d)+'">'+esc(d)+'</button>'; }).join('') + '</div><div id="escFb"></div>';
+  $$('.opc button', p).forEach(function(b){
+    b.addEventListener('click', function(){
+      var ok = b.getAttribute('data-d') === h.k, fb = $('#escFb');
+      fb.className = 'fb ' + (ok ? 'ok' : 'mal');
+      fb.textContent = ok ? '✔ Correcto. ' + h.e : '✘ Todavía no. Piensa: ¿esa pista habla del tiempo, de la cultura, de los recursos, de la organización social, del poder o del espacio? Intenta de nuevo.';
+      if(ok){
+        S.escena[i] = true; guardar(); dibujarEscena();
+        if(Object.keys(S.escena).length === HOT.length && !S.estaciones[5]){ marcarEstacion(5); toast('¡Resolviste toda la escena! Estación 5 completada.'); }
+      }
+    });
+  });
+}
+$('#escReiniciar').addEventListener('click', function(){ S.escena = {}; guardar(); dibujarEscena(); $('#escPanel').innerHTML = '<h3 style="font-size:1.05rem">Elige un punto de la escena</h3><p>Hay seis elementos escondidos.</p>'; });
+dibujarEscena();
+
+/* ---- Pantalla completa ---- */
+function enFS(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+function etiqueta(on){ $('#btnFSTxt').textContent = on ? 'Salir de Pantalla Completa' : 'Modo Pantalla Completa'; }
+$('#btnFS').addEventListener('click', function(){
+  if(document.body.classList.contains('pseudo-fs')){ document.body.classList.remove('pseudo-fs'); etiqueta(false); return; }
+  if(enFS()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+  var el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+  var alt = function(){ document.body.classList.add('pseudo-fs'); etiqueta(true); toast('Tu navegador o Moodle no permite la pantalla completa real aquí; activamos el modo de lectura ampliada.'); };
+  if(!req || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)){ alt(); return; }
+  try{ var pr = req.call(el); if(pr && pr.catch) pr.catch(alt); }catch(e){ alt(); }
+});
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){ document.addEventListener(ev, function(){ etiqueta(enFS()); }); });
+
+/* ---- Anti-plagio ---- */
+['copy','cut','paste','contextmenu','drop'].forEach(function(t){ document.addEventListener(t, function(e){ e.preventDefault(); toast(MSG); }, true); });
+document.addEventListener('dragstart', function(e){ e.preventDefault(); }, true);
+document.addEventListener('keydown', function(e){ var k = (e.key||'').toLowerCase(); if((e.ctrlKey||e.metaKey) && ['c','v','x','u'].indexOf(k) >= 0){ e.preventDefault(); toast(MSG); } }, true);
+$('#btnAnterior').addEventListener('click', function(e){ e.preventDefault(); });
+window.addEventListener('resize', function(){ $$('[data-obs]').forEach(ajustar); });
+progreso();
+})();
+</script>
+</body>
+</html>
