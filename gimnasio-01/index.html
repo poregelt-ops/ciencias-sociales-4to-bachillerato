@@ -92,8 +92,8 @@ body.pseudo-fs .wrap{max-width:1280px}
 <main class="wrap">
   <section class="hero">
     <small>Unidad I · Semana 1 · Indicador 1.1</small>
-    <h1>Gimnasio de Ciencias Sociales: entrena tu mirada disciplinaria</h1>
-    <p style="margin:0">Cuatro rondas de ejercicios rápidos con retroalimentación inmediata. Cada respuesta se revisa al instante y te explica el porqué. Puedes repetir cada ronda las veces que quieras.</p>
+    <h1>Gimnasio de Ciencias Sociales: entrena con estructura social y procesos históricos</h1>
+    <p style="margin:0">Dos rondas de ejercicios rápidos con retroalimentación inmediata. Cada respuesta se revisa al instante y te explica el porqué. Puedes repetir cada ronda las veces que quieras.</p>
     <div class="marcador">
       <div><b id="mPuntos">0</b>aciertos</div>
       <div><b id="mResp">0 / 0</b>respondidos</div>
@@ -116,43 +116,9 @@ body.pseudo-fs .wrap{max-width:1280px}
 <script>
 (function(){
 'use strict';
-var CLAVE = 'egv_4bach_sociales_gimnasio_01';
+var CLAVE = 'egv_4bach_sociales_mc_gimnasio_01';
 var MSG = 'En Colegio EducaGuate Virtual valoramos tu pensamiento original. Redacta tus respuestas con tus propias palabras.';
-var D = ['Historia','Sociología','Antropología','Economía','Ciencia política','Geografía'];
-var RONDAS = [
-  {t:'Ronda 1 · Calentamiento: ¿qué disciplina es?', i:'Lee la situación y elige la disciplina que la estudiaría de forma principal.', items:[
-    {q:'Comparar cuántos jóvenes votaron en las últimas elecciones frente a las anteriores.', o:D, k:'Ciencia política', e:'La participación electoral es un tema de poder y participación ciudadana.'},
-    {q:'Investigar por qué el café fue el principal producto de exportación de Guatemala a finales del siglo XIX.', o:D, k:'Historia', e:'Explica un proceso del pasado y sus causas a partir de fuentes de la época.'},
-    {q:'Medir cuánto aumentó el precio de la gasolina y cómo afecta el transporte de alimentos.', o:D, k:'Economía', e:'Precios, costos y su efecto en el consumo pertenecen a la economía.'},
-    {q:'Convivir con una cofradía para comprender el sentido de sus ceremonias.', o:D, k:'Antropología', e:'La observación participante para comprender significados culturales es el método de la antropología.'},
-    {q:'Identificar qué municipios del Corredor Seco tienen menos fuentes de agua.', o:D, k:'Geografía', e:'Relaciona territorio, recursos naturales y población.'},
-    {q:'Analizar cómo las pandillas juveniles crean normas y sentido de pertenencia.', o:D, k:'Sociología', e:'Estudia grupos, normas y pertenencia social.'},
-    {q:'Explicar cómo cambió el paisaje urbano de Ciudad de Guatemala por el crecimiento hacia los municipios vecinos.', o:D, k:'Geografía', e:'El crecimiento urbano sobre el territorio y la expansión metropolitana son objeto de la geografía humana.'},
-    {q:'Estudiar cómo se transmite el idioma garífuna de abuelos a nietos en Livingston.', o:D, k:'Antropología', e:'La transmisión de la lengua y la cultura dentro de una comunidad es tema antropológico.'}
-  ]},
-  {t:'Ronda 2 · Completa la idea', i:'Elige la palabra que completa correctamente cada afirmación.', items:[
-    {q:'Las Ciencias Sociales estudian a los seres humanos ________.', o:['de forma aislada','en sociedad','solo en el pasado'], k:'en sociedad', e:'Su objeto son las relaciones, instituciones y hechos sociales, no el individuo aislado.'},
-    {q:'Que un fenómeno social tenga varias causas a la vez se llama ________.', o:['multicausalidad','objetividad','historicidad'], k:'multicausalidad', e:'La multicausalidad reconoce que la migración, la pobreza o la violencia tienen causas económicas, culturales y políticas al mismo tiempo.'},
-    {q:'El método de convivir con una comunidad para comprenderla desde dentro se llama ________.', o:['encuesta','etnografía','censo'], k:'etnografía', e:'La etnografía, con observación participante, es el método distintivo de la antropología.'},
-    {q:'Las explicaciones de las Ciencias Sociales suelen ser ________, porque hablan de tendencias.', o:['exactas','probabilísticas','imposibles'], k:'probabilísticas', e:'Identifican factores y tendencias; las personas pueden decidir distinto, por eso no hay leyes exactas como la gravedad.'},
-    {q:'Una carta escrita en 1944 por un testigo de la Revolución de Octubre es una fuente ________.', o:['secundaria','primaria','estadística'], k:'primaria', e:'Fue producida en el momento del hecho por un protagonista o testigo.'},
-    {q:'Cuando varias disciplinas integran sus métodos para estudiar un problema hablamos de ________.', o:['interdisciplinariedad','especialización','opinión'], k:'interdisciplinariedad', e:'La interdisciplinariedad combina lentes para comprender mejor problemas complejos.'}
-  ]},
-  {t:'Ronda 3 · ¿Opinión o afirmación verificable?', i:'Una afirmación verificable puede comprobarse con evidencia; una opinión expresa una valoración personal.', items:[
-    {q:'«Según el Banco de Guatemala, las remesas familiares de 2023 superaron a las de 2022.»', o:['Opinión','Verificable'], k:'Verificable', e:'Puede comprobarse en las estadísticas oficiales de remesas del Banco de Guatemala.'},
-    {q:'«La historia es la materia más aburrida del colegio.»', o:['Opinión','Verificable'], k:'Opinión', e:'Es una valoración personal: no hay evidencia que la pruebe para todas las personas.'},
-    {q:'«Guatemala está dividida en 22 departamentos.»', o:['Opinión','Verificable'], k:'Verificable', e:'Puede comprobarse con la división político-administrativa oficial.'},
-    {q:'«Los jóvenes de hoy ya no se interesan por nada.»', o:['Opinión','Verificable'], k:'Opinión', e:'Es una generalización sin datos. Para volverla verificable habría que definir «interés» y medirlo con una encuesta.'},
-    {q:'«El XII Censo Nacional de Población fue realizado por el INE en 2018.»', o:['Opinión','Verificable'], k:'Verificable', e:'Es un dato institucional que puede comprobarse en el portal del INE.'},
-    {q:'«Los mercados municipales son más bonitos que los supermercados.»', o:['Opinión','Verificable'], k:'Opinión', e:'Expresa un gusto estético personal.'}
-  ]},
-  {t:'Ronda 4 · Elige la mejor pregunta de investigación', i:'Una buena pregunta es clara, se puede investigar con evidencia y no se responde con un simple sí o no.', items:[
-    {q:'Tema: uso de redes sociales en jóvenes.', o:['¿Las redes sociales son malas?','¿Cómo influye el uso diario de redes sociales en las horas de estudio de estudiantes de bachillerato de mi municipio?','¿Qué opina usted de TikTok?'], k:'¿Cómo influye el uso diario de redes sociales en las horas de estudio de estudiantes de bachillerato de mi municipio?', e:'Define población, lugar y variables observables; las otras son juicios u opiniones.'},
-    {q:'Tema: migración.', o:['¿Por qué la gente se va?','¿Qué factores económicos y familiares motivan la migración de jóvenes de 18 a 25 años en un municipio de Huehuetenango?','¿La migración es buena o mala?'], k:'¿Qué factores económicos y familiares motivan la migración de jóvenes de 18 a 25 años en un municipio de Huehuetenango?', e:'Delimita factores, edad y lugar. «¿Por qué la gente se va?» es demasiado amplia y la tercera pide un juicio de valor.'},
-    {q:'Tema: agua potable.', o:['¿Hay agua?','¿El agua es importante?','¿Qué relación existe entre la distancia a la fuente de agua y el tiempo que dedican las niñas a acarrearla en una aldea?'], k:'¿Qué relación existe entre la distancia a la fuente de agua y el tiempo que dedican las niñas a acarrearla en una aldea?', e:'Relaciona dos variables medibles y permite proponer soluciones.'},
-    {q:'Tema: participación ciudadana.', o:['¿Cómo participan los jóvenes en el COCODE de su comunidad y qué obstáculos encuentran?','¿Los políticos son corruptos?','¿Votar sirve?'], k:'¿Cómo participan los jóvenes en el COCODE de su comunidad y qué obstáculos encuentran?', e:'Es abierta, concreta y se puede investigar con entrevistas y observación.'}
-  ]}
-];
+var RONDAS = [{"t": "Ronda 1 · Conceptos", "i": "Elige la respuesta.", "items": [{"q": "El ordenamiento de la sociedad en capas según ingreso, propiedad y educación es la", "o": ["Estratificación social", "Urbanización", "Tributación"], "k": "Estratificación social", "e": "Estratifica significa ordenar en estratos."}, {"q": "Las diferencias medibles entre campo y ciudad son", "o": ["Brechas de desigualdad", "Pluralismo", "Migraciones"], "k": "Brechas de desigualdad", "e": "Se miden con encuestas como la ENCOVI."}, {"q": "Que cada vez más gente viva en ciudades es", "o": ["Urbanización", "Pluralismo", "Estratificación"], "k": "Urbanización", "e": "El Censo 2018 mostró cerca del 54 % de población urbana."}, {"q": "La convivencia de pueblos e idiomas diversos es", "o": ["Pluralismo", "Segregación", "Aislamiento"], "k": "Pluralismo", "e": "Conviven los pueblos maya, xinka, garífuna y ladino."}, {"q": "Un rasgo que se mantiene aunque cambien las leyes es una", "o": ["Continuidad", "Ruptura", "Reforma"], "k": "Continuidad", "e": "Persiste a lo largo del tiempo."}, {"q": "Una transformación real respecto de una etapa anterior es un", "o": ["Cambio", "Censo", "Estrato"], "k": "Cambio", "e": "Por ejemplo, el voto de las mujeres."}]}, {"t": "Ronda 2 · Historia", "i": "Elige la etapa o el hecho.", "items": [{"q": "Tributo, encomienda y repartimiento son propios de", "o": ["La colonia", "La Revolución de 1944", "El siglo XXI"], "k": "La colonia", "e": "Eran formas de trabajo y pago obligatorio para la población indígena."}, {"q": "El café como eje de la economía se impulsó con", "o": ["La Reforma Liberal de 1871", "La Independencia de 1821", "Los Acuerdos de Paz"], "k": "La Reforma Liberal de 1871", "e": "Los gobiernos liberales promovieron la agroexportación cafetalera."}, {"q": "El IGSS y el Código de Trabajo surgieron durante", "o": ["La Revolución de 1944-1954", "La colonia", "La Reforma Liberal"], "k": "La Revolución de 1944-1954", "e": "Ampliaron los derechos laborales y sociales."}, {"q": "Los Acuerdos de Paz se firmaron en", "o": ["1996", "1944", "1871"], "k": "1996", "e": "Pusieron fin a 36 años de conflicto armado interno."}, {"q": "El conflicto armado interno duró", "o": ["36 años", "10 años", "100 años"], "k": "36 años", "e": "De 1960 a 1996."}, {"q": "La fuente oficial de población que se usa en esta semana es el", "o": ["Censo 2018 del INE", "Un periódico de 1900", "Un anuncio"], "k": "Censo 2018 del INE", "e": "Es una fuente oficial y sistemática."}]}];
 
 function $(s,c){return (c||document).querySelector(s);}
 function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
@@ -216,7 +182,7 @@ function pintar(){
   var m = $('#medalla');
   if(resp === TOTAL){
     var p = aciertos / TOTAL, ico = p >= .9 ? '🥇' : p >= .7 ? '🥈' : '🥉';
-    var txt = p >= .9 ? '¡Excelente! Dominas el objeto de estudio de cada disciplina.' : p >= .7 ? 'Muy bien. Repite las rondas donde fallaste para llegar al oro.' : 'Buen inicio. Repasa la Guía y el Laboratorio y repite las rondas.';
+    var txt = p >= .9 ? '¡Excelente! Dominas los conceptos de esta semana.' : p >= .7 ? 'Muy bien. Repite las rondas donde fallaste para llegar al oro.' : 'Buen inicio. Repasa la Guía y el Laboratorio y repite las rondas.';
     m.hidden = false;
     m.innerHTML = '<div class="ico">'+ico+'</div><h2>Gimnasio completado: '+aciertos+' de '+TOTAL+' aciertos</h2><p>'+txt+'</p><p style="margin:0">Mejor racha: <b>'+S.mejor+'</b>. Ahora pasa al <b>④ Reto Aplicado</b>.</p>';
   } else m.hidden = true;
@@ -229,7 +195,7 @@ $('#modalNo').addEventListener('click', function(){ modal.classList.remove('abie
 modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('abierto'); });
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape') modal.classList.remove('abierto'); });
 $('#modalSi').addEventListener('click', function(){ try{ localStorage.removeItem(CLAVE); }catch(e){} location.reload(); });
-$('#btnAnterior').addEventListener('click', function(e){ e.preventDefault(); });
+$('#btnAnterior').addEventListener('click', function(e){ if(this.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
 
 /* Pantalla completa */
 function enFS(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
